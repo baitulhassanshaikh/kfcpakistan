@@ -1,0 +1,299 @@
+/* Page: Home Storefront (#view-home) */
+
+.kfc-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.kfc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(24, 24, 27, 0.12);
+  border-color: rgba(228, 0, 43, 0.35);
+}
+
+.category-tile {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.category-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(228, 0, 43, 0.45);
+  box-shadow: 0 10px 22px -10px rgba(24, 24, 27, 0.1);
+}
+
+/* Vertical Full-Bleed Poster Story Cards */
+.story-poster-card {
+  width: 156px;
+  height: 214px;
+  margin-right: 12px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.24);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .story-poster-card {
+    width: 178px;
+    height: 238px;
+    margin-right: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .story-poster-card {
+    width: 196px;
+    height: 258px;
+    margin-right: 16px;
+  }
+}
+
+.story-poster-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -12px rgba(24, 24, 27, 0.36);
+}
+
+.story-poster-card.is-active {
+  box-shadow: 0 0 0 2px #E4002B, 0 14px 28px -10px rgba(228, 0, 43, 0.32);
+}
+
+.story-thumb {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-item:hover .story-thumb {
+  transform: scale(1.06);
+}
+
+.stories-marquee-viewport {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stories-marquee-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.stories-marquee-track {
+  will-change: transform;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-slide-fade {
+  animation: hero-fade 0.28s ease-out;
+}
+
+/* Realistic Smartphone Mockup Hardware Buttons */
+.phone-btn-left-1,
+.phone-btn-left-2,
+.phone-btn-right {
+  position: absolute;
+  width: 3px;
+  background-color: #3f3f46;
+  border-radius: 2px;
+}
+
+.phone-btn-left-1 {
+  left: -3px;
+  top: 94px;
+  height: 28px;
+}
+
+.phone-btn-left-2 {
+  left: -3px;
+  top: 132px;
+  height: 28px;
+}
+
+.phone-btn-right {
+  right: -3px;
+  top: 112px;
+  height: 44px;
+}
+
+/* Quick Reorder Continuous Slider */
+.reorder-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.reorder-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.reorder-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.reorder-dot {
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* App Promo Tilted Showcase & Interactive Simulator */
+.app-phone-tilted {
+  transform: rotate(-12deg);
+  transform-origin: center center;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.app-banner-card:hover .app-phone-tilted {
+  transform: rotate(-8deg) translateY(-4px);
+}
+
+.app-phone-tilted:hover,
+.app-phone-tilted:focus-within,
+.app-phone-tilted.is-engaged {
+  transform: rotate(-2deg) translateY(-6px);
+  box-shadow:
+    0 28px 56px -14px rgba(24, 24, 27, 0.4),
+    0 0 0 2px rgba(228, 0, 43, 0.25);
+}
+
+@media (min-width: 640px) {
+  .app-phone-tilted {
+    transform: rotate(-16deg);
+  }
+
+  .app-banner-card:hover .app-phone-tilted {
+    transform: rotate(-11deg) translateY(-6px);
+  }
+
+  .app-phone-tilted:hover,
+  .app-phone-tilted:focus-within,
+  .app-phone-tilted.is-engaged {
+    transform: rotate(-3deg) translateY(-7px);
+  }
+}
+
+.phone-mode-btn {
+  background-color: #F5F5F7;
+  color: #18181B;
+  border: 1px solid #E5E7EB;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.phone-mode-btn.is-active {
+  background-color: #E4002B;
+  color: #FFFFFF;
+  border-color: #E4002B;
+}
+
+.phone-tab-btn {
+  color: #71717A;
+  transition: color 0.16s ease;
+}
+
+.phone-tab-btn.is-active {
+  color: #E4002B;
+  font-weight: 800;
+}
+
+.app-promo-stripes {
+  background-image: repeating-linear-gradient(
+    -32deg,
+    rgba(228, 0, 43, 0.045) 0px,
+    rgba(228, 0, 43, 0.045) 14px,
+    transparent 14px,
+    transparent 30px
+  );
+}
+
+/* Mitao Bhook Campaign Student Showcase */
+.mitao-student-frame {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.mitao-student-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mitao-banner-card:hover .mitao-student-frame {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.mitao-banner-card:hover .mitao-student-img {
+  transform: scale(1.03);
+}
+
+/* KFC Rewards Reference Feast Banner */
+.rewards-banner-card {
+  box-shadow: 0 20px 42px -16px rgba(24, 24, 27, 0.52);
+}
+
+.rewards-feast-photo {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .rewards-feast-backdrop {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.88) 14%, #000000 28%, #000000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.88) 14%, #000000 28%, #000000 100%);
+  }
+}
+
+.rewards-banner-card:hover .rewards-feast-photo {
+  transform: scale(1.02);
+}
+
+.rewards-coin {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rewards-banner-card:hover .rewards-coin {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.rewards-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(228, 0, 43, 0.55);
+}
+
+/* Best Sellers Hanging Price Ribbon Cards */
+.best-seller-ribbon {
+  background: linear-gradient(180deg, #E4002B 0%, #C40023 100%);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.best-seller-card:hover .best-seller-ribbon {
+  box-shadow: 0 6px 14px -3px rgba(228, 0, 43, 0.42);
+}
+
+.best-seller-img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.best-seller-card:hover .best-seller-img {
+  transform: scale(1.04);
+}

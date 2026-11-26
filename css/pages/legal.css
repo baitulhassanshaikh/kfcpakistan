@@ -1,0 +1,10 @@
+/* Pages: Terms & Conditions (#view-terms) & Privacy Policy (#view-privacy) */
+
+.legal-toc-link {
+  transition: color 0.15s ease, background-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.legal-toc-link:hover {
+  color: #E4002B;
+  background-color: #FFF1F3;
+}

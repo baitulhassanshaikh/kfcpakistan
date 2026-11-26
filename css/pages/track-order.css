@@ -1,0 +1,13 @@
+/* Page: Track Order (#view-track-order) */
+
+.track-progress-bar {
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.track-step-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.track-step-card.is-current {
+  box-shadow: 0 12px 24px -12px rgba(228, 0, 43, 0.25);
+}

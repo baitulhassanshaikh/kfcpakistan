@@ -1,0 +1,9 @@
+/* Page: Contact Us (#view-contact) */
+
+.contact-faq-item[data-open="true"] .contact-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.contact-faq-chevron {
+  transition: transform 0.2s ease;
+}

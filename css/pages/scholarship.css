@@ -1,0 +1,9 @@
+/* Page: Mitao Bhook - Scholarship (#view-scholarship) */
+
+.scholarship-faq-item[data-open="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-chevron {
+  transition: transform 0.2s ease;
+}

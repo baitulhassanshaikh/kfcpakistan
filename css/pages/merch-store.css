@@ -1,0 +1,31 @@
+/* Page: Merch Store (#view-merch-store) */
+
+.merch-link-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.merch-link-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -12px rgba(24, 24, 27, 0.14);
+  border-color: rgba(228, 0, 43, 0.42);
+}
+
+.merch-cta-btn {
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.merch-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(228, 0, 43, 0.48);
+}
+
+.merch-banner-visual {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.merch-gateway-banner:hover .merch-banner-visual {
+  transform: scale(1.03);
+}

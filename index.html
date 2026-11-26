@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>KFC Pakistan — Storefront UI Concept</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./dist/output.css">
+        <link rel="stylesheet" href="./styles.css">
+        <link rel="stylesheet" href="./css/pages/home.css">
+        <link rel="stylesheet" href="./css/pages/menu.css">
+        <link rel="stylesheet" href="./css/pages/store-locator.css">
+        <link rel="stylesheet" href="./css/pages/track-order.css">
+        <link rel="stylesheet" href="./css/pages/merch-store.css">
+        <link rel="stylesheet" href="./css/pages/about-us.css">
+        <link rel="stylesheet" href="./css/pages/mitao-bhook.css">
+        <link rel="stylesheet" href="./css/pages/scholarship.css">
+        <link rel="stylesheet" href="./css/pages/legal.css">
+        <link rel="stylesheet" href="./css/pages/contact.css">
+        <script src="https://unpkg.com/lucide@latest" defer></script>
+    </head>
+    <body class="bg-[#F8F7F5] text-[#18181B] antialiased selection:bg-[#E4002B] selection:text-white">
+        <!-- Sticky Navbar (Clean, Uniform Height & Balanced Controls) -->
+        <header class="kfc-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="min-h-[68px] lg:h-[72px] py-2.5 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 lg:gap-5">
+                    <!-- Left: Hamburger + KFC Bucket Mark & Wordmark -->
+                    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                        <button
+                            id="open-nav-btn"
+                            type="button"
+                            aria-label="Open navigation menu"
+                            class="w-10 h-10 rounded-xl bg-[#F5F5F7] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#18181B] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                        >
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <line
+                                    x1="3"
+                                    y1="6"
+                                    x2="21"
+                                    y2="6"
+                                />
+                                <line
+                                    x1="3"
+                                    y1="12"
+                                    x2="21"
+                                    y2="12"
+                                />
+                                <line
+                                    x1="3"
+                                    y1="18"
+                                    x2="21"
+                                    y2="18"
+                                />
+                            </svg>
+                        </button>
+                        <a id="header-home-link" href="#top" class="flex items-center gap-2 sm:gap-2.5 group">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-1 flex items-center justify-center overflow-hidden shrink-0 transition-transform group-hover:scale-105">
+                                <img src="./download.png" alt="KFC Pakistan Bucket Logo" class="brand-bucket-logo w-full h-full object-contain">
+                            </div>
+                            <div class="leading-none">
+                                <span class="font-display text-lg sm:text-xl lg:text-[22px] font-bold tracking-tight text-[#E4002B] block whitespace-nowrap">
+                                    KFC
+                                    <span class="text-[#18181B]">PAKISTAN</span>
+                                </span>
+                                <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500 mt-0.5">
+                                    It's Finger Lickin' Good
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Center: Clean DELIVERY / PICKUP Switcher + Compact City/ETA Pill -->
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-center">
+                        <div class="nav-pill-group h-10 inline-flex items-center gap-1 bg-[#F4F4F6] p-1 rounded-xl border border-[#E5E7EB] shrink-0" role="group" aria-label="Fulfillment Method">
+                            <button
+                                type="button"
+                                data-fulfillment="delivery"
+                                aria-pressed="true"
+                                class="fulfillment-btn nav-fulfillment-btn is-active h-8 inline-flex items-center gap-1.5 px-3 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wide cursor-pointer"
+                            >
+                                <i data-lucide="bike" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>DELIVERY</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-fulfillment="pickup"
+                                aria-pressed="false"
+                                class="fulfillment-btn nav-fulfillment-btn h-8 inline-flex items-center gap-1.5 px-3 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wide cursor-pointer"
+                            >
+                                <i data-lucide="store" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>PICKUP</span>
+                            </button>
+                        </div>
+                        <div class="nav-city-pill h-10 flex items-center justify-between sm:justify-start gap-1.5 bg-[#F5F5F7] border border-[#E5E7EB] rounded-xl pl-2.5 sm:pl-3 pr-1.5 min-w-0">
+                            <button
+                                type="button"
+                                data-view-target="store-locator"
+                                title="Open Store Locator — Change Store or City"
+                                aria-label="Current location, click to change store"
+                                class="inline-flex items-center gap-1.5 sm:gap-2 text-left hover:text-[#E4002B] transition-colors cursor-pointer py-1 pr-0.5 min-w-0"
+                            >
+                                <svg
+                                    width="15"
+                                    height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#E4002B"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="shrink-0"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span id="detected-city-label" class="text-xs sm:text-sm font-bold text-[#18181B] truncate">
+                                    Karachi
+                                </span>
+                                <span class="hidden sm:inline-block text-neutral-400">•</span>
+                                <span id="live-eta" class="hidden sm:inline-block text-xs font-semibold text-emerald-700 whitespace-nowrap">
+                                    25–35 mins
+                                </span>
+                            </button>
+                            <button
+                                id="detect-location-btn"
+                                type="button"
+                                title="Auto-detect my location"
+                                aria-label="Auto-detect my location"
+                                class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#E4002B] transition-colors cursor-pointer shrink-0"
+                            >
+                                <svg
+                                    id="detect-location-icon"
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                                    <circle cx="12" cy="12" r="7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Right: Clean Non-Overlapping Cart Pill + Sharp LOGIN Button -->
+                    <div class="flex items-center gap-2 sm:gap-2.5 order-2 lg:order-3 shrink-0">
+                        <button
+                            id="open-cart-btn"
+                            type="button"
+                            aria-label="Open your KFC Bucket cart"
+                            class="nav-cart-btn h-10 inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-[#FFF5F6] text-[#18181B] border border-[#E5E7EB] hover:border-[#E4002B]/40 px-2.5 sm:px-3 rounded-xl font-semibold transition-all shadow-2xs cursor-pointer"
+                        >
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#E4002B"
+                                stroke-width="2.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="shrink-0"
+                                aria-hidden="true"
+                            >
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line
+                                    x1="3"
+                                    y1="6"
+                                    x2="21"
+                                    y2="6"
+                                />
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#E4002B] text-white text-[11px] font-bold leading-none">
+                                0
+                            </span>
+                            <span class="w-px h-4 bg-[#E5E7EB]" aria-hidden="true"></span>
+                            <span id="navbar-subtotal" class="font-display tracking-wide text-xs sm:text-sm font-bold text-[#18181B] whitespace-nowrap">
+                                Rs. 0
+                            </span>
+                        </button>
+                        <button id="open-login-btn" type="button" class="nav-login-btn h-10 inline-flex items-center gap-1.5 bg-[#E4002B] hover:bg-[#B80022] text-white px-3 sm:px-4 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-xs transition-colors cursor-pointer">
+                            <svg
+                                width="14"
+                                height="14"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.3"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="shrink-0"
+                                aria-hidden="true"
+                            >
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span id="login-btn-label">LOGIN</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile Live ETA Strip -->
+                <div class="sm:hidden pb-2.5 pt-2 border-t border-[#E5E7EB] flex items-center justify-between text-xs text-neutral-600">
+                    <span id="live-eta-mobile" class="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                        25–35 mins in Karachi
+                    </span>
+                    <button type="button" data-view-target="store-locator" class="text-[11px] font-bold text-[#E4002B] cursor-pointer">
+                        Change Store →
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main id="top" class="pb-12 min-h-[70vh] overflow-x-clip">
+            <!-- =========================================================
+         PAGE 1: HOME STOREFRONT (#view-home)
+         ========================================================= -->
+            <section id="view-home" class="page-view" aria-label="Home Storefront">
+                <!-- Clean Hero Photo Slider -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                    <div id="home-hero-slider" class="relative bg-white border border-[#E5E7EB] rounded-3xl shadow-sm overflow-hidden p-6 sm:p-8 lg:p-10">
+                        <div id="home-hero-track">
+                            <!-- Populated by js/pages/home.js --></div>
+                        <div class="mt-6 pt-4 border-t border-[#E5E7EB]/80 flex items-center justify-between gap-4">
+                            <div
+                                id="home-hero-dots"
+                                class="flex items-center gap-2"
+                                role="tablist"
+                                aria-label="Hero deal slides"
+                            ></div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    id="hero-prev-btn"
+                                    type="button"
+                                    aria-label="Previous slide"
+                                    class="w-9 h-9 rounded-xl bg-[#F5F5F7] hover:bg-[#E4002B] border border-[#E5E7EB] hover:border-[#E4002B] text-[#18181B] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    <svg
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2.4"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <polyline points="15 18 9 12 15 6"/>
+                                    </svg>
+                                </button>
+                                <button
+                                    id="hero-next-btn"
+                                    type="button"
+                                    aria-label="Next slide"
+                                    class="w-9 h-9 rounded-xl bg-[#F5F5F7] hover:bg-[#E4002B] border border-[#E5E7EB] hover:border-[#E4002B] text-[#18181B] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    <svg
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2.4"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Full-Bleed Vertical Poster Story-Card Slider -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7">
+                    <div id="stories-strip-card" class="stories-marquee-card relative">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 w-5 sm:w-8 bg-gradient-to-r from-[#F8F7F5] via-[#F8F7F5]/75 to-transparent z-10"></div>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 w-5 sm:w-8 bg-gradient-to-l from-[#F8F7F5] via-[#F8F7F5]/75 to-transparent z-10"></div>
+                        <div id="stories-strip" class="stories-marquee-viewport overflow-hidden py-2 select-none touch-pan-y" aria-label="Featured Stories and Deals">
+                            <div id="stories-track" class="stories-marquee-track flex items-stretch w-max">
+                                <!-- Populated by js/pages/home.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quick Reorder Banner (Continuous Slider) -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7">
+                    <div id="reorder-banner-card" class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-5">
+                        <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 text-center sm:text-left">
+                            <div
+                                id="reorder-carousel"
+                                class="reorder-carousel w-32 sm:w-36 h-24 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] shadow-2xs shrink-0 select-none"
+                                aria-roledescription="carousel"
+                                aria-label="Go-To KFC Combo Showcase"
+                            >
+                                <div id="reorder-slider-track" class="reorder-slider-track">
+                                    <div class="reorder-slide">
+                                        <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80" alt="Zinger Burger + Regular Fries + Pepsi" class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                                <div id="reorder-dots" class="absolute bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/45 backdrop-blur-xs px-1.5 py-1 rounded-full z-10"></div>
+                            </div>
+                            <div>
+                                <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B]">
+                                    Quick Reorder
+                                </span>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#18181B] mt-0.5">
+                                    HEY, THERE! YOUR GO-TO ORDER IS WAITING
+                                </h2>
+                                <p class="text-xs sm:text-sm text-neutral-600 mt-1 transition-opacity duration-200">
+                                    <span id="reorder-combo-name" class="font-semibold text-[#18181B]">Zinger Burger + Regular Fries + Pepsi</span>
+                                    <span class="mx-1.5 text-neutral-300">•</span>
+                                    <span id="reorder-combo-price" class="font-display font-bold text-[#E4002B] text-base">Rs. 780</span>
+                                </p>
+                            </div>
+                        </div>
+                        <button id="reorder-btn" type="button" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#E4002B] hover:bg-[#B80022] text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm uppercase tracking-wide shadow-sm transition-colors cursor-pointer shrink-0">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            REORDER
+                        </button>
+                    </div>
+                </div>
+                <!-- EXPLORE MENU -->
+                <div id="explore-menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-7 bg-[#E4002B] rounded-full shrink-0"></span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B]">
+                                EXPLORE MENU
+                            </h2>
+                        </div>
+                        <button id="explore-view-all-btn" type="button" class="text-xs sm:text-sm font-bold uppercase tracking-wide text-[#E4002B] hover:text-[#B80022] inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0">
+                            View All
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="explore-categories" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                        <!-- Populated by js/pages/home.js --></div>
+                </div>
+                <!-- KFC REWARDS Banner (Reference Full-Feast Restaurant Showcase) -->
+                <div id="rewards-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9">
+                    <div class="rewards-banner-card relative overflow-hidden rounded-2xl bg-[#070405] text-white shadow-xl lg:min-h-[348px] flex flex-col lg:flex-row lg:items-center">
+                        <!-- Ambient Deep Dark-to-Crimson Left Glow -->
+                        <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#070405] via-[#1C0408] to-transparent z-10" aria-hidden="true"></div>
+                        <div class="pointer-events-none hidden lg:block absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-[#B80022]/30 blur-3xl z-10" aria-hidden="true"></div>
+
+                        <!-- Left-Side Lockup & CTA -->
+                        <div class="relative z-20 px-6 py-7 sm:p-8 lg:px-10 lg:py-9 lg:max-w-[390px] bg-gradient-to-b from-[#070405] via-[#1B0408] to-[#24060A] lg:bg-none text-center lg:text-left">
+                            <!-- Tilted Phone Icon + KFC REWARDS Crimson Lockup -->
+                            <div class="inline-flex items-center justify-center lg:justify-start gap-2.5">
+                                <div class="w-11 h-14 -rotate-6 rounded-xl bg-white p-1 border-2 border-[#E4002B] shadow-lg flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <div class="w-full h-full rounded-lg bg-[#E4002B] flex flex-col items-center justify-between py-1">
+                                        <span class="w-3.5 h-0.5 rounded-full bg-white/70"></span>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 6h14l-1.5 13h-11z" fill="#FFFFFF" stroke="none" />
+                                            <path d="M9 10v5M12 9v6M15 10v5" stroke="#E4002B" stroke-width="1.8" />
+                                        </svg>
+                                        <span class="w-2.5 h-0.5 rounded-full bg-white/80"></span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#E4002B] px-3.5 py-2 rounded-xl shadow-lg shadow-[#E4002B]/30 text-left">
+                                    <span class="font-display text-3xl sm:text-[34px] font-bold tracking-tight text-white leading-none block">
+                                        KFC
+                                    </span>
+                                    <span class="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-[#18181B] leading-none block mt-0.5">
+                                        REWARDS
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p class="mt-3 text-xs sm:text-[13px] text-white/85 max-w-[290px] mx-auto lg:mx-0 leading-relaxed">
+                                Earn Crunch Coins on every order and unlock crispy combos, sides &amp; rewards.
+                            </p>
+
+                            <div class="mt-4">
+                                <button
+                                    id="rewards-signup-btn"
+                                    type="button"
+                                    class="rewards-cta-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#E4002B] hover:bg-[#B80022] text-white font-display font-bold pl-6 pr-3.5 py-2.5 rounded-xl text-base uppercase tracking-wide shadow-lg shadow-[#E4002B]/40 transition-all cursor-pointer shrink-0"
+                                >
+                                    <span>SIGN UP NOW</span>
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" class="shrink-0 drop-shadow-xs" aria-hidden="true">
+                                        <circle cx="16" cy="16" r="14" fill="#F59E0B" stroke="#FDE68A" stroke-width="2" />
+                                        <circle cx="16" cy="16" r="10" stroke="#92400E" stroke-width="1.2" stroke-dasharray="2.5 1.8" />
+                                        <text x="16" y="19.5" text-anchor="middle" fill="#451A03" font-family="Oswald, sans-serif" font-size="8.5" font-weight="700">KFC</text>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bottom/Right Full-Feast Reference Visual -->
+                        <div class="rewards-feast-backdrop relative lg:absolute lg:inset-y-0 lg:right-0 w-full lg:w-[73%] aspect-[21/9] sm:aspect-[24/9] lg:aspect-auto overflow-hidden">
+                            <!-- Soft Top Fade on Stacked Mobile/Tablet -->
+                            <div class="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#24060A] to-transparent z-10" aria-hidden="true"></div>
+
+                            <!-- Soft Bottom-Left Accent Coin Near Seam -->
+                            <svg width="38" height="38" viewBox="0 0 40 40" fill="none" class="rewards-coin pointer-events-none hidden lg:block absolute bottom-4 left-4 z-20 drop-shadow-lg" aria-hidden="true">
+                                <circle cx="20" cy="20" r="17" fill="#F59E0B" stroke="#FDE68A" stroke-width="2.5" />
+                                <circle cx="20" cy="20" r="12" stroke="#92400E" stroke-width="1.4" stroke-dasharray="3 2" />
+                                <text x="20" y="23.5" text-anchor="middle" fill="#451A03" font-family="Oswald, sans-serif" font-size="10" font-weight="700">KFC</text>
+                            </svg>
+
+                            <img
+                                id="rewards-feast-img"
+                                src="./kfc-rewards-feast.jpg"
+                                alt="KFC Rewards feast with crispy fried chicken bucket, Zinger burgers, fries, coleslaw, cold drinks, and gold coins"
+                                class="rewards-feast-photo w-full h-full object-cover object-center"
+                            />
+                        </div>
+                    </div>
+                </div>
+                <!-- BEST SELLERS -->
+                <div id="best-sellers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-7 bg-[#E4002B] rounded-full shrink-0"></span>
+                            <div>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                    BEST SELLERS
+                                </h2>
+                                <p class="text-xs text-neutral-500 mt-1">Pakistan's most-loved crispy classics</p>
+                            </div>
+                        </div>
+                        <button type="button" data-view-target="menu" class="text-xs sm:text-sm font-bold uppercase tracking-wide text-[#E4002B] hover:text-[#B80022] inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0">
+                            Full Menu
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="best-sellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Populated by js/pages/home.js --></div>
+                </div>
+                <!-- TOP DEALS & COMBOS -->
+                <div id="menu-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-7 bg-[#E4002B] rounded-full shrink-0"></span>
+                            <div>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                    TOP DEALS &amp; COMBOS
+                                </h2>
+                                <p id="menu-results-count" class="text-xs text-neutral-500 mt-1">Showing all items</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+                            <div class="relative flex-1 md:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input
+                                    id="menu-search"
+                                    type="search"
+                                    placeholder="Search Zinger, Krunch, Deal..."
+                                    class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-[#E5E7EB] rounded-xl text-[#18181B] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#E4002B]/25 focus:border-[#E4002B]"
+                                >
+                            </div>
+                            <span id="active-filter-chip" class="hidden inline-flex items-center gap-1.5 bg-[#FFF1F3] border border-[#E4002B]/30 text-[#E4002B] text-xs font-bold px-3 py-2 rounded-xl">
+                                <span id="active-filter-label">All</span>
+                                <button
+                                    id="clear-filter-btn"
+                                    type="button"
+                                    aria-label="Clear category filter"
+                                    class="hover:text-[#B80022] cursor-pointer"
+                                >
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Populated by js/pages/home.js --></div>
+                    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-[#E5E7EB]">
+                        <i data-lucide="search-x" class="w-10 h-10 text-neutral-400 mx-auto mb-3"></i>
+                        <h3 class="font-display text-xl font-bold uppercase text-[#18181B]">No matching items found</h3>
+                        <p class="text-sm text-neutral-500 mt-1">Try clearing your search or viewing all menu items.</p>
+                        <button id="reset-filters-btn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#E4002B] text-white text-xs font-bold uppercase tracking-wide hover:bg-[#B80022] transition-colors cursor-pointer">
+                            View All Deals
+                        </button>
+                    </div>
+                </div>
+                <!-- YOUR SHORTCUT TO KFC DEALS App Banner -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+                    <div class="app-banner-card relative bg-white border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 lg:px-10 lg:py-9 shadow-xs overflow-hidden">
+                        <!-- Subtle Clipped Diagonal Accents -->
+                        <div class="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[46%] bg-gradient-to-br from-[#FFF5F6] via-[#FFF9FA] to-transparent" aria-hidden="true"></div>
+                        <div class="pointer-events-none absolute -top-20 -left-16 w-72 h-72 rounded-full bg-[#E4002B]/[0.05] blur-2xl" aria-hidden="true"></div>
+                        <div class="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[44%] app-promo-stripes opacity-90" aria-hidden="true"></div>
+                        <div class="pointer-events-none hidden sm:block absolute top-8 left-10 w-20 h-20 rounded-2xl border border-[#E4002B]/12 rotate-12" aria-hidden="true"></div>
+                        <div class="pointer-events-none hidden sm:block absolute bottom-6 left-[34%] w-3 h-24 rounded-full bg-[#E4002B]/12 -rotate-[24deg]" aria-hidden="true"></div>
+                        <div class="pointer-events-none hidden sm:block absolute bottom-10 left-[37%] w-2 h-16 rounded-full bg-[#F59E0B]/25 -rotate-[24deg]" aria-hidden="true"></div>
+                        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                            <!-- Tilted Modern Smartphone Showcase -->
+                            <div class="lg:col-span-5 flex flex-col items-center justify-center py-6 sm:py-9 relative">
+                                <!-- Grounded Drop Shadow Under Tilted Phone -->
+                                <div class="pointer-events-none absolute bottom-4 sm:bottom-6 w-52 h-8 bg-[#18181B]/18 blur-xl rounded-full" aria-hidden="true"></div>
+                                <div id="app-phone-device" class="phone-device app-phone-tilted relative w-[232px] sm:w-[260px] rounded-[2.45rem] p-[7px] bg-gradient-to-b from-[#323238] via-[#18181B] to-[#27272A] shadow-[0_26px_50px_-14px_rgba(24,24,27,0.34)] border border-white/15 cursor-pointer">
+                                    <span class="phone-btn-left-1" aria-hidden="true"></span>
+                                    <span class="phone-btn-left-2" aria-hidden="true"></span>
+                                    <span class="phone-btn-right" aria-hidden="true"></span>
+                                    <!-- Interactive Inner App Screen -->
+                                    <div class="bg-[#F5F5F7] rounded-[2rem] overflow-hidden border border-black/10 relative">
+                                        <!-- Status Bar + Dynamic Island -->
+                                        <div class="bg-white px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-[#18181B]">
+                                            <span>9:41</span>
+                                            <div class="w-16 h-3.5 bg-[#18181B] rounded-full flex items-center justify-end px-1.5" aria-hidden="true">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400/85"></span>
+                                            </div>
+                                            <div class="flex items-center gap-1 text-[#18181B]" aria-hidden="true">
+                                                <svg width="11" height="9" viewBox="0 0 16 12" fill="currentColor">
+                                                    <rect x="0" y="7" width="3" height="5" rx="1"/>
+                                                    <rect x="4.5" y="5" width="3" height="7" rx="1"/>
+                                                    <rect x="9" y="2.5" width="3" height="9.5" rx="1"/>
+                                                    <rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                        <!-- Red KFC App Header + In-Phone Download App Action -->
+                                        <div class="bg-[#E4002B] text-white px-3 py-2 flex items-center justify-between gap-1.5">
+                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white text-[#E4002B] font-display text-[10px] font-extrabold leading-none shrink-0">
+                                                    K
+                                                </span>
+                                                <div class="min-w-0 leading-none">
+                                                    <span class="font-display text-[11px] font-bold tracking-wide block truncate">KFC PAKISTAN</span>
+                                                    <span id="phone-city-badge" class="text-[8px] font-semibold text-white/85 block mt-0.5 truncate">Karachi • Delivery</span>
+                                                </div>
+                                            </div>
+                                            <button
+                                                id="phone-download-app-btn"
+                                                type="button"
+                                                data-open-download-modal
+                                                title="Download KFC Pakistan App"
+                                                class="inline-flex items-center gap-1 bg-white hover:bg-[#FFF5F6] text-[#E4002B] text-[8px] font-extrabold uppercase tracking-wide px-2 py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0"
+                                            >
+                                                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                    <polyline points="7 10 12 15 17 10"/>
+                                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                                </svg>
+                                                <span>Download</span>
+                                            </button>
+                                        </div>
+
+                                        <!-- Interactive Delivery / Pickup & Merch Mode Pills -->
+                                        <div id="phone-mode-bar" class="bg-white border-b border-[#E5E7EB] px-2.5 py-1.5 flex items-center gap-1">
+                                            <button type="button" data-phone-mode="delivery" class="phone-mode-btn is-active flex-1 text-center text-[8px] font-extrabold uppercase tracking-wide py-1 rounded-full cursor-pointer">
+                                                Delivery
+                                            </button>
+                                            <button type="button" data-phone-mode="pickup" class="phone-mode-btn flex-1 text-center text-[8px] font-bold uppercase tracking-wide py-1 rounded-full cursor-pointer">
+                                                Pickup
+                                            </button>
+                                            <button type="button" data-phone-mode="merch" class="phone-mode-btn flex-1 text-center text-[8px] font-bold uppercase tracking-wide py-1 rounded-full cursor-pointer">
+                                                Merch
+                                            </button>
+                                        </div>
+
+                                        <!-- Interactive Mini Screen Feed -->
+                                        <div class="relative">
+                                            <div id="phone-screen-body" class="p-2.5 space-y-2 h-[238px] sm:h-[252px] overflow-y-auto no-scrollbar">
+                                                <!-- Populated dynamically by js/pages/home.js -->
+                                            </div>
+
+                                            <!-- Subtle In-Phone Confirmation Toast -->
+                                            <div id="phone-mini-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-2 left-2.5 right-2.5 bg-[#18181B]/92 text-white text-[9px] font-bold px-2.5 py-1.5 rounded-lg text-center shadow-md z-20">
+                                                Added to Bucket!
+                                            </div>
+                                        </div>
+
+                                        <!-- Interactive Bottom App Tab Bar -->
+                                        <div id="phone-tab-bar" class="bg-white border-t border-[#E5E7EB] px-3 py-2 grid grid-cols-4 gap-1 text-[8px] font-bold">
+                                            <button type="button" data-phone-tab="menu" class="phone-tab-btn is-active flex flex-col items-center gap-0.5 cursor-pointer">
+                                                <span class="phone-tab-indicator w-3.5 h-0.5 rounded-full bg-[#E4002B]"></span>
+                                                <span>Menu</span>
+                                            </button>
+                                            <button type="button" data-phone-tab="deals" class="phone-tab-btn flex flex-col items-center gap-0.5 cursor-pointer">
+                                                <span class="phone-tab-indicator w-1 h-1 rounded-full bg-neutral-300"></span>
+                                                <span>Deals</span>
+                                            </button>
+                                            <button type="button" data-phone-tab="track" class="phone-tab-btn flex flex-col items-center gap-0.5 cursor-pointer">
+                                                <span class="phone-tab-indicator w-1 h-1 rounded-full bg-neutral-300"></span>
+                                                <span>Track</span>
+                                            </button>
+                                            <button type="button" data-phone-tab="bucket" class="phone-tab-btn relative flex flex-col items-center gap-0.5 cursor-pointer">
+                                                <span class="phone-tab-indicator w-1 h-1 rounded-full bg-neutral-300"></span>
+                                                <span class="inline-flex items-center gap-0.5">
+                                                    <span>Bucket</span>
+                                                    <span id="phone-bucket-badge" class="hidden min-w-[13px] h-[13px] px-1 rounded-full bg-[#E4002B] text-white text-[7px] font-extrabold items-center justify-center leading-none">0</span>
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Copy & Store Badges -->
+                            <div class="lg:col-span-7 text-center lg:text-left">
+                                <span class="inline-block bg-[#FFF1F3] border border-[#E4002B]/20 text-[#E4002B] text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                                    iOS &amp; Android App
+                                </span>
+                                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#18181B]">
+                                    YOUR SHORTCUT TO KFC DEALS
+                                </h2>
+                                <p class="mt-3 text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                    Order your favorite crispy combos faster, track riders live across Pakistan, save custom add-ons, and unlock app-only savings.
+                                </p>
+                                <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                                    <a
+                                        href="https://play.google.com/store/apps/details?id=io.bramerz.kfc&hl=en&gl=US"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-2 bg-[#E4002B] hover:bg-[#B80022] text-white font-bold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wide shadow-md shadow-[#E4002B]/20 transition-colors"
+                                    >
+                                        <svg
+                                            width="15"
+                                            height="15"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2.3"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7 10 12 15 17 10"/>
+                                            <line
+                                                x1="12"
+                                                y1="15"
+                                                x2="12"
+                                                y2="3"
+                                            />
+                                        </svg>
+                                        GET THE APP
+                                    </a>
+                                    <a
+                                        href="https://play.google.com/store/apps/details?id=io.bramerz.kfc&hl=en&gl=US"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-2.5 bg-[#18181B] hover:bg-neutral-800 text-white px-4 py-2.5 rounded-xl shadow-sm transition-colors text-left"
+                                    >
+                                        <svg
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="#F59E0B"
+                                            class="shrink-0"
+                                            aria-hidden="true"
+                                        >
+                                            <polygon points="5 3 19 12 5 21 5 3"/>
+                                        </svg>
+                                        <span class="leading-tight">
+                                            <span class="block text-[9px] uppercase tracking-wider text-white/75">GET IT ON</span>
+                                            <span class="block text-xs font-bold">Google Play</span>
+                                        </span>
+                                    </a>
+                                    <a
+                                        href="https://apps.apple.com/us/app/kfc-pakistan/id1480491422"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-2.5 bg-[#18181B] hover:bg-neutral-800 text-white px-4 py-2.5 rounded-xl shadow-sm transition-colors text-left"
+                                    >
+                                        <svg
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="shrink-0"
+                                            aria-hidden="true"
+                                        >
+                                            <rect
+                                                x="5"
+                                                y="2"
+                                                width="14"
+                                                height="20"
+                                                rx="2"
+                                                ry="2"
+                                            />
+                                            <line
+                                                x1="12"
+                                                y1="18"
+                                                x2="12.01"
+                                                y2="18"
+                                            />
+                                        </svg>
+                                        <span class="leading-tight">
+                                            <span class="block text-[9px] uppercase tracking-wider text-white/75">Download on the</span>
+                                            <span class="block text-xs font-bold">App Store</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- MITAO BHOOK Foundation Home Banner (Dark Left Block + Red Wavy Doodle Band + Student Showcase) -->
+                <div id="home-mitao-bhook" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+                    <div class="mitao-banner-card relative rounded-3xl bg-gradient-to-br from-[#121215] via-[#18181B] to-[#202026] text-white shadow-xl overflow-hidden">
+                        <!-- Desktop Full-Bleed Crimson Organic Wave + Line-Art Learning Doodles -->
+                        <div class="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+                            <svg viewBox="0 0 1200 400" preserveAspectRatio="none" class="w-full h-full">
+                                <!-- Soft Accent Rim Curve -->
+                                <path d="M540,400 C586,292 548,192 602,108 C638,52 680,18 746,0 L1200,0 L1200,400 Z" fill="#B80022" opacity="0.65"/>
+                                <!-- Main Vibrant KFC Red Organic Wave -->
+                                <path d="M570,400 C618,290 582,192 634,110 C668,56 710,22 775,0 L1200,0 L1200,400 Z" fill="#E4002B"/>
+                                <!-- Subtle Line-Art Education Doodles Along the Crimson Band -->
+                                <g
+                                    fill="none"
+                                    stroke="rgba(255,255,255,0.28)"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <!-- Graduation Cap -->
+                                    <polygon points="688,52 716,39 744,52 716,65"/>
+                                    <path d="M699,58 V70 C699,75 733,75 733,70 V58"/>
+                                    <line
+                                        x1="741"
+                                        y1="54"
+                                        x2="741"
+                                        y2="71"
+                                    />
+                                    <!-- Open Book -->
+                                    <path d="M626,184 C638,177 650,179 658,186 C666,179 678,177 690,184 V211 C678,205 666,207 658,214 C650,207 638,205 626,211 Z"/>
+                                    <line
+                                        x1="658"
+                                        y1="186"
+                                        x2="658"
+                                        y2="214"
+                                    />
+                                    <!-- Lightbulb -->
+                                    <path d="M760,118 C751,118 744,125 744,134 C744,140 748,144 752,148 V154 H768 V148 C772,144 776,140 776,134 C776,125 769,118 760,118 Z"/>
+                                    <line
+                                        x1="754"
+                                        y1="159"
+                                        x2="766"
+                                        y2="159"
+                                    />
+                                    <line
+                                        x1="760"
+                                        y1="106"
+                                        x2="760"
+                                        y2="111"
+                                    />
+                                    <!-- Notebook & Pencil -->
+                                    <rect
+                                        x="684"
+                                        y="282"
+                                        width="32"
+                                        height="38"
+                                        rx="5"
+                                        transform="rotate(-10 700 301)"
+                                    />
+                                    <line
+                                        x1="692"
+                                        y1="294"
+                                        x2="708"
+                                        y2="291"
+                                    />
+                                    <line
+                                        x1="694"
+                                        y1="304"
+                                        x2="710"
+                                        y2="301"
+                                    />
+                                    <path d="M746,320 L764,296 L770,300 L752,324 Z"/>
+                                    <!-- Sparkle Stars -->
+                                    <path d="M782,42 L785,49 L792,52 L785,55 L782,62 L779,55 L772,52 L779,49 Z" fill="rgba(255,255,255,0.28)"/>
+                                    <path d="M622,318 L625,324 L631,327 L625,330 L622,336 L619,330 L613,327 L619,324 Z" fill="rgba(255,255,255,0.28)"/>
+                                    <circle cx="752" cy="236" r="4"/>
+                                    <circle cx="1162" cy="52" r="4.5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center">
+                            <!-- Sleek Dark Charcoal Left Copy & Actions Column -->
+                            <div class="lg:col-span-6 py-8 px-6 sm:p-9 lg:px-10 lg:py-11 text-center lg:text-left">
+                                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white leading-[0.95]">
+                                    MITAO
+                                    <span class="text-[#E4002B]">BHOOK</span>
+                                </h2>
+                                <p class="mt-2.5 font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-white/95">
+                                    Striving for change one bucket at a time.
+                                </p>
+                                <p class="mt-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/85 max-w-md mx-auto lg:mx-0 leading-relaxed">
+                                    RS. 50 FROM EVERY PURCHASE OF THE CRISPY BUCKET IS DONATED TO THE FOUNDATION
+                                </p>
+                                <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                                    <button id="mitao-order-btn" type="button" class="bg-[#E4002B] hover:bg-[#B80022] text-white font-extrabold px-6 py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wide shadow-lg shadow-[#E4002B]/30 transition-colors cursor-pointer">
+                                        ORDER NOW TO CONTRIBUTE
+                                    </button>
+                                    <button type="button" data-view-target="mitao-bhook" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-5 py-3.5 rounded-xl text-xs uppercase tracking-wide transition-colors cursor-pointer">
+                                        LEARN MORE
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Right-Side Relatable Student Showcase (Red Wave Section on Desktop & Stacked Wave Band on Mobile/Tablet) -->
+                            <div class="lg:col-span-6 relative bg-[#E4002B] lg:bg-transparent p-6 sm:p-8 lg:py-8 lg:pr-8 lg:pl-24 flex items-center justify-center lg:justify-end">
+                                <!-- Mobile/Tablet Top Crimson Wave Transition -->
+                                <svg
+                                    viewBox="0 0 400 28"
+                                    preserveAspectRatio="none"
+                                    class="lg:hidden pointer-events-none absolute inset-x-0 top-0 w-full h-5 text-[#18181B]"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M0,0 L400,0 L400,10 C290,28 115,2 0,20 Z" fill="currentColor"/>
+                                </svg>
+                                <div class="mitao-student-frame relative z-10 w-full max-w-[345px] aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/30 bg-[#B80022] shadow-2xl">
+                                    <img
+                                        id="mitao-student-img"
+                                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
+                                        alt="Students learning in classroom supported by Mitao Bhook"
+                                        class="mitao-student-img w-full h-full object-cover"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =========================================================
+         PAGE 1B: FULL MENU / ALL ITEMS (#view-menu)
+         ========================================================= -->
+            <section id="view-menu" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12" aria-label="Full Menu — All Items">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <button
+                            type="button"
+                            data-back-to-menu
+                            aria-label="Back to Home"
+                            class="w-10 h-10 rounded-xl bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] flex items-center justify-center transition-colors shadow-2xs cursor-pointer shrink-0"
+                        >
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">KFC Pakistan Complete Menu</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                FULL MENU • ALL ITEMS
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Home
+                    </button>
+                </div>
+                <div id="full-menu-root" class="space-y-6">
+                    <!-- Populated by js/pages/menu.js -->
+                </div>
+            </section>
+            <!-- =========================================================
+         PAGE 2: STORE LOCATOR (#view-store-locator)
+         ========================================================= -->
+            <section id="view-store-locator" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Find a Nearby KFC">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <button
+                            type="button"
+                            data-back-to-menu
+                            aria-label="Back to Menu"
+                            class="w-10 h-10 rounded-xl bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] flex items-center justify-center transition-colors shadow-2xs cursor-pointer shrink-0"
+                        >
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">KFC Pakistan Outlets</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                ← FIND A NEARBY KFC
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← BACK TO MENU
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
+                        <div class="space-y-3">
+                            <div class="relative">
+                                <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input
+                                    id="store-search-input"
+                                    type="search"
+                                    placeholder="Search Nearest Store (e.g. Shahbaz, Boat Basin, Gulberg)"
+                                    class="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm bg-[#F8F7F5] border border-[#E5E7EB] rounded-xl text-[#18181B] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#E4002B]/20 focus:border-[#E4002B]"
+                                >
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="relative">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#E4002B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <select id="store-city-select" aria-label="Filter by City" class="w-full pl-8 pr-3 py-2 text-xs sm:text-sm font-bold bg-[#F8F7F5] border border-[#E5E7EB] rounded-xl text-[#18181B] focus:outline-none focus:border-[#E4002B] cursor-pointer">
+                                        <option value="All">All Cities (Pakistan)</option>
+                                        <option value="Karachi">Karachi</option>
+                                        <option value="Lahore">Lahore</option>
+                                        <option value="Islamabad">Islamabad</option>
+                                        <option value="Rawalpindi">Rawalpindi</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                        <option value="Faisalabad">Faisalabad</option>
+                                        <option value="Multan">Multan</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-3 bg-[#F4F4F6] p-1 rounded-xl border border-[#E5E7EB]" role="group" aria-label="Store Service Mode Filter">
+                                    <button type="button" data-store-mode="all" class="store-mode-btn py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide cursor-pointer">ALL</button>
+                                    <button type="button" data-store-mode="delivery" class="store-mode-btn py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide cursor-pointer">DELIVERY</button>
+                                    <button type="button" data-store-mode="pickup" class="store-mode-btn py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide cursor-pointer">PICKUP</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs border-t border-[#E5E7EB] pt-3">
+                            <span id="store-results-count" class="font-bold text-[#18181B]">Showing 12 outlets</span>
+                            <button id="store-reset-btn" type="button" class="text-[11px] font-bold uppercase text-[#E4002B] hover:underline cursor-pointer">
+                                Reset Filters
+                            </button>
+                        </div>
+                        <div id="store-cards-list" class="store-list-scroll max-h-[340px] lg:max-h-[460px] overflow-y-auto space-y-3 pr-1">
+                            <!-- Populated by js/pages/store-locator.js --></div>
+                    </div>
+                    <div class="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#E4002B] animate-pulse"></span>
+                                <h2 class="font-display text-lg font-bold uppercase tracking-tight text-[#18181B]">
+                                    Interactive Store Pinboard
+                                </h2>
+                            </div>
+                            <span id="map-scope-badge" class="text-[11px] font-bold bg-[#F4F4F6] border border-[#E5E7EB] text-neutral-700 px-3 py-1 rounded-full">
+                                Click any pin or store card to sync
+                            </span>
+                        </div>
+                        <div class="relative w-full h-[280px] sm:h-[360px] lg:h-[420px] rounded-2xl border border-[#E5E7EB] bg-[#F4F6F8] overflow-hidden">
+                            <svg
+                                viewBox="0 0 800 480"
+                                preserveAspectRatio="xMidYMid slice"
+                                class="absolute inset-0 w-full h-full pointer-events-none"
+                                aria-hidden="true"
+                            >
+                                <rect width="800" height="480" fill="#F3F5F7"/>
+                                <path d="M40,55 Q120,30 175,85 T150,165 Q70,150 40,55 Z" fill="#E3EFE6"/>
+                                <path d="M560,295 Q640,260 725,310 T700,420 Q600,415 560,295 Z" fill="#E3EFE6"/>
+                                <circle
+                                    cx="430"
+                                    cy="115"
+                                    r="46"
+                                    fill="#E3EFE6"
+                                />
+                                <path d="M0,415 Q190,375 370,420 T800,395 L800,480 L0,480 Z" fill="#DCEAF5"/>
+                                <path d="M0,120 L800,95" stroke="#FFFFFF" stroke-width="10"/>
+                                <path d="M0,255 L800,235" stroke="#FFFFFF" stroke-width="12"/>
+                                <path d="M185,0 L215,480" stroke="#FFFFFF" stroke-width="10"/>
+                                <path d="M495,0 L460,480" stroke="#FFFFFF" stroke-width="11"/>
+                                <path d="M645,0 L680,480" stroke="#FFFFFF" stroke-width="8"/>
+                                <path
+                                    d="M100,410 Q280,260 495,245 T770,110"
+                                    fill="none"
+                                    stroke="#E4E7EC"
+                                    stroke-width="6"
+                                    stroke-dasharray="10 8"
+                                />
+                                <line
+                                    x1="0"
+                                    y1="185"
+                                    x2="800"
+                                    y2="185"
+                                    stroke="#E5E7EB"
+                                    stroke-width="1"
+                                />
+                                <line
+                                    x1="0"
+                                    y1="335"
+                                    x2="800"
+                                    y2="335"
+                                    stroke="#E5E7EB"
+                                    stroke-width="1"
+                                />
+                                <line
+                                    x1="340"
+                                    y1="0"
+                                    x2="340"
+                                    y2="480"
+                                    stroke="#E5E7EB"
+                                    stroke-width="1"
+                                />
+                                <text
+                                    x="58"
+                                    y="42"
+                                    fill="#94A3B8"
+                                    font-family="Plus Jakarta Sans, sans-serif"
+                                    font-size="12"
+                                    font-weight="700"
+                                >NORTH / CENTRAL ZONES</text>
+                                <text
+                                    x="550"
+                                    y="42"
+                                    fill="#94A3B8"
+                                    font-family="Plus Jakarta Sans, sans-serif"
+                                    font-size="12"
+                                    font-weight="700"
+                                >PUNJAB &amp; CAPITAL</text>
+                                <text
+                                    x="54"
+                                    y="452"
+                                    fill="#64748B"
+                                    font-family="Plus Jakarta Sans, sans-serif"
+                                    font-size="12"
+                                    font-weight="700"
+                                >COASTAL BELT • CLIFTON &amp; DHA</text>
+                            </svg>
+                            <div id="store-map-pins" class="absolute inset-0"></div>
+                        </div>
+                        <div id="selected-store-card" class="bg-[#F8F7F5] border border-[#E5E7EB] rounded-2xl p-4"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- =========================================================
+         PAGE 3: TRACK ORDER (#view-track-order)
+         ========================================================= -->
+            <section id="view-track-order" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Track Your Order">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Live Order Status</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                TRACK YOUR KFC ORDER
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Menu
+                    </button>
+                </div>
+                <div id="track-order-root" class="space-y-6">
+                    <!-- Populated by js/pages/track-order.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 4: MERCH STORE (#view-merch-store)
+         ========================================================= -->
+            <section id="view-merch-store" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="KFC Merch Store">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Official Merchandise Portal</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                KFC PAKISTAN MERCH STORE
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Home
+                    </button>
+                </div>
+                <div id="merch-store-root" class="space-y-6">
+                    <!-- Populated by js/pages/merch-store.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 5: ABOUT US (#view-about-us)
+         ========================================================= -->
+            <section id="view-about-us" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="About KFC Pakistan">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Brand Heritage • Concept Prototype</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                ABOUT KFC PAKISTAN
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Menu
+                    </button>
+                </div>
+                <div id="about-us-root" class="space-y-6">
+                    <!-- Populated by js/pages/about-us.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 6: MITAO BHOOK (#view-mitao-bhook)
+         ========================================================= -->
+            <section id="view-mitao-bhook" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Mitao Bhook">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">CSR Community Initiative</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                MITAO BHOOK — FEEDING HOPE
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Home
+                    </button>
+                </div>
+                <div id="mitao-bhook-root" class="space-y-6">
+                    <!-- Populated by js/pages/mitao-bhook.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 7: MITAO BHOOK - SCHOLARSHIP (#view-scholarship)
+         ========================================================= -->
+            <section id="view-scholarship" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Mitao Bhook Scholarship">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Higher Education Program</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                MITAO BHOOK — SCHOLARSHIP
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Menu
+                    </button>
+                </div>
+                <div id="scholarship-root" class="space-y-6">
+                    <!-- Populated by js/pages/scholarship.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 8a: TERMS & CONDITIONS (#view-terms)
+         ========================================================= -->
+            <section id="view-terms" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Terms and Conditions">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Storefront Guidelines • Concept Prototype</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                TERMS &amp; CONDITIONS
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Menu
+                    </button>
+                </div>
+                <div id="terms-root" class="space-y-6">
+                    <!-- Populated by js/pages/legal.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 8b: PRIVACY POLICY (#view-privacy)
+         ========================================================= -->
+            <section id="view-privacy" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Privacy Policy">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Data Protection • Concept Prototype</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                PRIVACY POLICY
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Menu
+                    </button>
+                </div>
+                <div id="privacy-root" class="space-y-6">
+                    <!-- Populated by js/pages/legal.js --></div>
+            </section>
+            <!-- =========================================================
+         PAGE 9: CONTACT US (#view-contact)
+         ========================================================= -->
+            <section id="view-contact" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" aria-label="Contact Us">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-8 bg-[#E4002B] rounded-full shrink-0"></span>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#E4002B] block">Customer Support &amp; Head Office</span>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                                CONTACT KFC PAKISTAN
+                            </h1>
+                        </div>
+                    </div>
+                    <button type="button" data-back-to-menu class="inline-flex items-center gap-2 bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#18181B] hover:text-[#E4002B] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-2xs transition-colors cursor-pointer">
+                        ← Back to Menu
+                    </button>
+                </div>
+                <div id="contact-root" class="space-y-6">
+                    <!-- Populated by js/pages/contact.js --></div>
+            </section>
+        </main>
+        <!-- Footer (Consistent Across All Views with Clean Wrapping) -->
+        <footer id="footer-section" class="bg-white text-[#18181B] border-t border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-8 border-b border-[#E5E7EB]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-1 flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="./download.png" alt="KFC Pakistan Bucket Logo" class="brand-bucket-logo w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl font-bold tracking-tight text-[#E4002B] block leading-none">
+                                KFC
+                                <span class="text-[#18181B]">PAKISTAN</span>
+                            </span>
+                            <span class="text-[11px] text-neutral-500 font-medium">It's Finger Lickin' Good</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a
+                            href="https://www.facebook.com/KFCPakistan/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="KFC Pakistan Facebook"
+                            class="footer-social-btn footer-social-fb"
+                        >
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                            </svg>
+                        </a>
+                        <a
+                            href="https://www.instagram.com/kfcpakistanofficial/?hl=en"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="KFC Pakistan Instagram"
+                            class="footer-social-btn footer-social-ig"
+                        >
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.1"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="2"
+                                    y="2"
+                                    width="20"
+                                    height="20"
+                                    rx="5"
+                                    ry="5"
+                                />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line
+                                    x1="17.5"
+                                    y1="6.5"
+                                    x2="17.51"
+                                    y2="6.5"
+                                />
+                            </svg>
+                        </a>
+                        <a
+                            href="https://www.youtube.com/channel/UCg4hfdWApV0Uea6aFW7PZUg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="KFC Pakistan YouTube"
+                            class="footer-social-btn footer-social-yt"
+                        >
+                            <svg
+                                width="19"
+                                height="19"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+                    <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs sm:text-sm">
+                        <div>
+                            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#E4002B] mb-3">Discover</h3>
+                            <ul class="space-y-2.5 text-neutral-700 font-medium">
+                                <li>
+                                    <button type="button" data-view-target="menu" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Full Menu</button>
+                                </li>
+                                <li>
+                                    <button type="button" data-view-target="store-locator" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Store Locator</button>
+                                </li>
+                                <li>
+                                    <button type="button" data-view-target="track-order" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Track Order</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#E4002B] mb-3">Community</h3>
+                            <ul class="space-y-2.5 text-neutral-700 font-medium">
+                                <li>
+                                    <button type="button" data-view-target="mitao-bhook" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Mitao Bhook</button>
+                                </li>
+                                <li>
+                                    <button type="button" data-view-target="scholarship" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Mitao Bhook - Scholarship</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#E4002B] mb-3">Company</h3>
+                            <ul class="space-y-2.5 text-neutral-700 font-medium">
+                                <li>
+                                    <button type="button" data-view-target="about-us" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">About Us</button>
+                                </li>
+                                <li>
+                                    <button type="button" data-view-target="contact" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Contact Us</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#E4002B] mb-3">Legal</h3>
+                            <ul class="space-y-2.5 text-neutral-700 font-medium">
+                                <li>
+                                    <button type="button" data-view-target="terms" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Terms &amp; Conditions</button>
+                                </li>
+                                <li>
+                                    <button type="button" data-view-target="privacy" class="text-left block w-full whitespace-normal break-words hover:text-[#E4002B] transition-colors cursor-pointer">Privacy Policy</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#E4002B] mb-3">Download the App</h3>
+                        <div class="flex flex-col sm:flex-row md:flex-col gap-2.5">
+                            <a
+                                href="https://apps.apple.com/us/app/kfc-pakistan/id1480491422"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 bg-[#F4F4F6] hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 px-4 py-2.5 rounded-xl text-xs font-bold text-[#18181B] transition-colors"
+                            >
+                                <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#E4002B"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="shrink-0"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="5"
+                                        y="2"
+                                        width="14"
+                                        height="20"
+                                        rx="2"
+                                        ry="2"
+                                    />
+                                    <line
+                                        x1="12"
+                                        y1="18"
+                                        x2="12.01"
+                                        y2="18"
+                                    />
+                                </svg>
+                                <span>Download on App Store</span>
+                            </a>
+                            <a
+                                href="https://play.google.com/store/apps/details?id=io.bramerz.kfc&hl=en&gl=US"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 bg-[#F4F4F6] hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 px-4 py-2.5 rounded-xl text-xs font-bold text-[#18181B] transition-colors"
+                            >
+                                <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="#E4002B"
+                                    class="shrink-0"
+                                    aria-hidden="true"
+                                >
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                <span>Get it on Google Play</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500">
+                    <p>© 2026 KFC Pakistan. All rights reserved.</p>
+                    <p>Freshly Prepared • Delivery &amp; Pickup Across Pakistan</p>
+                </div>
+            </div>
+        </footer>
+        <!-- Slide-Out Sidebar -->
+        <div
+            id="nav-drawer"
+            class="fixed inset-0 z-50 hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation Sidebar"
+        >
+            <div id="nav-backdrop" class="absolute inset-0 bg-[#18181B]/45 backdrop-blur-xs transition-opacity opacity-0"></div>
+            <aside id="nav-panel" class="absolute left-0 top-0 h-full w-full max-w-[340px] bg-white shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-300">
+                <div class="bg-gradient-to-br from-[#18181B] via-[#2A1015] to-[#B80022] text-white p-5 relative overflow-hidden shrink-0">
+                    <div class="flex gap-1 absolute top-0 right-6">
+                        <span class="w-2 h-5 bg-[#E4002B]"></span>
+                        <span class="w-2 h-5 bg-white"></span>
+                        <span class="w-2 h-5 bg-[#E4002B]"></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+                                <img src="./download.png" alt="KFC Bucket Logo" class="brand-bucket-logo w-full h-full object-contain">
+                            </div>
+                            <div>
+                                <span class="font-display text-xl font-bold uppercase tracking-tight block leading-none">
+                                    KFC
+                                    <span class="text-[#F59E0B]">PAKISTAN</span>
+                                </span>
+                                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">
+                                    Storefront Hub
+                                </span>
+                            </div>
+                        </div>
+                        <button
+                            id="close-nav-btn"
+                            type="button"
+                            aria-label="Close navigation sidebar"
+                            class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                        >
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-2">
+                        <div id="sidebar-location-badge" class="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#F59E0B] shrink-0"></i>
+                            <span>Delivery • Karachi</span>
+                        </div>
+                        <button id="sidebar-login-btn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#F8F7F5] text-[#E4002B] text-[11px] font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer shrink-0">
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                            <span id="sidebar-login-label">LOGIN</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="px-4 py-3 bg-[#F8F7F5] border-b border-[#E5E7EB] flex items-center justify-between gap-2 shrink-0">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Order Mode</span>
+                    <div class="inline-flex items-center gap-0.5 bg-white p-0.5 rounded-lg border border-[#E5E7EB]">
+                        <button type="button" data-fulfillment="delivery" aria-pressed="true" class="fulfillment-btn is-active px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase cursor-pointer">Delivery</button>
+                        <button type="button" data-fulfillment="pickup" aria-pressed="false" class="fulfillment-btn px-2.5 py-1 rounded-md text-[11px] font-bold uppercase cursor-pointer">Pickup</button>
+                    </div>
+                </div>
+                <nav class="p-4 space-y-5 flex-1 overflow-y-auto">
+                    <div>
+                        <p class="px-2 text-[10px] font-extrabold uppercase tracking-widest text-neutral-400 mb-2">Ordering &amp; Stores</p>
+                        <div class="space-y-1">
+                            <button type="button" data-view-target="home" class="sidebar-nav-item is-active w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#FFF1F3] text-[#E4002B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="home" class="w-4 h-4"></i>
+                                    </span>
+                                    Home
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="menu" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#FFF1F3] text-[#E4002B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="utensils" class="w-4 h-4"></i>
+                                    </span>
+                                    Full Menu (All Items)
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="store-locator" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                                    </span>
+                                    Store Locator
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="track-order" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="radar" class="w-4 h-4"></i>
+                                    </span>
+                                    Track Order
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <a
+                                id="sidebar-merch-link"
+                                href="https://www.kfcmerchstore.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer"
+                            >
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-amber-50 text-[#F59E0B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="shirt" class="w-4 h-4"></i>
+                                    </span>
+                                    Merch Store
+                                </span>
+                                <span class="text-[10px] font-extrabold uppercase bg-[#F59E0B]/20 text-[#18181B] px-2 py-0.5 rounded-full">New</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="px-2 text-[10px] font-extrabold uppercase tracking-widest text-neutral-400 mb-2">Brand &amp; Impact</p>
+                        <div class="space-y-1">
+                            <button type="button" data-view-target="about-us" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="info" class="w-4 h-4"></i>
+                                    </span>
+                                    About Us
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="mitao-bhook" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#FFF1F3] text-[#E4002B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                                    </span>
+                                    Mitao Bhook
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="scholarship" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                    </span>
+                                    Mitao Bhook - Scholarship
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="px-2 text-[10px] font-extrabold uppercase tracking-widest text-neutral-400 mb-2">Support &amp; Legal</p>
+                        <div class="space-y-1">
+                            <button type="button" data-view-target="terms" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    </span>
+                                    Terms &amp; Conditions
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="privacy" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                    </span>
+                                    Privacy Policy
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                            <button type="button" data-view-target="contact" class="sidebar-nav-item w-full flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F5] text-left cursor-pointer">
+                                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#18181B]">
+                                    <span class="sidebar-nav-icon w-8 h-8 rounded-lg bg-[#F4F4F6] text-[#18181B] flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                    </span>
+                                    Contact Us
+                                </span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+                <div class="p-4 bg-[#F8F7F5] border-t border-[#E5E7EB] flex items-center justify-between text-[11px] text-neutral-500 shrink-0">
+                    <span class="font-semibold text-[#18181B]">KFC Pakistan</span>
+                    <span>It's Finger Lickin' Good</span>
+                </div>
+            </aside>
+        </div>
+        <!-- Login / Phone OTP Modal -->
+        <div
+            id="login-modal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="login-modal-title"
+        >
+            <div id="login-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-xs transition-opacity opacity-0"></div>
+            <div id="login-panel" class="relative w-full max-w-[490px] bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl p-6 sm:p-8 transform scale-95 opacity-0 transition-all duration-200">
+                <button
+                    id="close-login-btn"
+                    type="button"
+                    aria-label="Close login modal"
+                    class="login-close-btn absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#E4002B] hover:bg-[#B80022] text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="text-center pt-1">
+                    <h3 id="login-modal-title" class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                        WELCOME!
+                    </h3>
+                    <p id="login-modal-subtitle" class="mt-2 text-xs sm:text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
+                        Sign in to your KFC account to order, track and earn rewards.
+                    </p>
+                </div>
+
+                <!-- Step 1: Pakistani Phone Number (+92) -->
+                <form id="login-step-phone" class="mt-6 space-y-4" novalidate>
+                    <div>
+                        <label for="login-phone" class="block text-xs font-bold text-[#18181B] mb-2">
+                            Phone Number (3XXXXXXXXX)<span class="text-[#E4002B]">*</span>
+                        </label>
+                        <div id="login-phone-group" class="login-phone-group flex items-center bg-[#F8F7F5] border border-[#E5E7EB] rounded-xl overflow-hidden transition-colors">
+                            <span class="pl-4 pr-3 py-3 text-sm font-bold text-[#18181B] border-r border-[#E5E7EB] select-none shrink-0">
+                                +92
+                            </span>
+                            <input
+                                id="login-phone"
+                                type="tel"
+                                inputmode="numeric"
+                                maxlength="10"
+                                autocomplete="tel-national"
+                                placeholder="3XXXXXXXXX"
+                                class="w-full px-3.5 py-3 text-sm font-semibold text-[#18181B] bg-transparent placeholder:text-neutral-400 placeholder:font-normal focus:outline-none"
+                            >
+                        </div>
+                        <p id="login-phone-hint" class="mt-1.5 text-[11px] text-neutral-500 min-h-[16px]">
+                            Enter your 10-digit Pakistani mobile number starting with 3.
+                        </p>
+                    </div>
+
+                    <button
+                        id="login-get-otp-btn"
+                        type="submit"
+                        disabled
+                        class="w-full bg-[#E4002B] hover:bg-[#B80022] disabled:opacity-45 disabled:cursor-not-allowed text-white font-display font-bold py-3.5 rounded-xl text-base uppercase tracking-wider shadow-md shadow-[#E4002B]/25 transition-all cursor-pointer"
+                    >
+                        GET OTP
+                    </button>
+                </form>
+
+                <!-- Step 2: OTP Verification -->
+                <form id="login-step-otp" class="hidden mt-6 space-y-4" novalidate>
+                    <div class="bg-[#F8F7F5] border border-[#E5E7EB] rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <span class="text-neutral-500 block">Verification code sent to</span>
+                            <strong id="login-otp-phone-display" class="text-[#18181B] font-bold">+92 300 0000000</strong>
+                        </div>
+                        <button
+                            id="login-change-number-btn"
+                            type="button"
+                            class="text-[#E4002B] hover:text-[#B80022] font-bold uppercase tracking-wide text-[11px] cursor-pointer shrink-0"
+                        >
+                            Change Number
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="login-otp-input" class="block text-xs font-bold text-[#18181B] mb-2">
+                            Enter 4-Digit OTP<span class="text-[#E4002B]">*</span>
+                        </label>
+                        <input
+                            id="login-otp-input"
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="4"
+                            autocomplete="one-time-code"
+                            placeholder="1234"
+                            class="login-otp-input w-full px-4 py-3 text-center font-display text-2xl font-bold tracking-[0.45em] text-[#18181B] bg-[#F8F7F5] border border-[#E5E7EB] focus:border-[#E4002B] focus:bg-white rounded-xl focus:outline-none transition-colors"
+                        >
+                        <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                            <span id="login-otp-feedback" class="text-neutral-500">Demo preview: enter any 4 digits (e.g. 1234).</span>
+                            <button
+                                id="login-resend-otp-btn"
+                                type="button"
+                                class="text-[#E4002B] hover:text-[#B80022] font-bold cursor-pointer shrink-0"
+                            >
+                                Resend OTP
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        id="login-verify-btn"
+                        type="submit"
+                        disabled
+                        class="w-full bg-[#E4002B] hover:bg-[#B80022] disabled:opacity-45 disabled:cursor-not-allowed text-white font-display font-bold py-3.5 rounded-xl text-base uppercase tracking-wider shadow-md shadow-[#E4002B]/25 transition-all cursor-pointer"
+                    >
+                        VERIFY &amp; SIGN IN
+                    </button>
+                </form>
+
+                <!-- Step 3: Signed-In Confirmation -->
+                <div id="login-step-success" class="hidden mt-6 text-center space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+                        <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto mb-2.5">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <p class="font-display text-xl font-bold uppercase text-[#18181B]">Signed In Successfully</p>
+                        <p id="login-signed-phone" class="text-xs font-bold text-emerald-800 mt-1">+92 300 0000000</p>
+                        <p class="text-xs text-neutral-600 mt-1">KFC Rewards &amp; express order tracking active.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button
+                            id="login-continue-btn"
+                            type="button"
+                            class="flex-1 bg-[#E4002B] hover:bg-[#B80022] text-white font-display font-bold py-3 rounded-xl text-sm uppercase tracking-wider cursor-pointer"
+                        >
+                            CONTINUE ORDERING
+                        </button>
+                        <button
+                            id="login-signout-btn"
+                            type="button"
+                            class="px-5 py-3 rounded-xl bg-[#F4F4F6] hover:bg-[#E5E7EB] text-[#18181B] font-bold text-xs uppercase tracking-wide cursor-pointer"
+                        >
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Interactive Customize Modal -->
+        <div
+            id="customize-modal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-item-title"
+        >
+            <div id="customize-backdrop" class="absolute inset-0 bg-[#18181B]/45 backdrop-blur-xs transition-opacity opacity-0"></div>
+            <div id="customize-panel" class="relative w-full max-w-lg bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-200 max-h-[90vh] flex flex-col">
+                <div class="h-1.5 bg-[#E4002B]"></div>
+                <div class="bg-white text-[#18181B] px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#E4002B]">Customize Your Meal</span>
+                        <h3 id="modal-item-title" class="font-display text-xl font-bold uppercase">Item Name</h3>
+                    </div>
+                    <button
+                        id="close-customize-btn"
+                        type="button"
+                        aria-label="Close customize modal"
+                        class="p-1.5 rounded-lg bg-[#F4F4F6] hover:bg-[#E5E7EB] text-[#18181B] transition-colors cursor-pointer"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 overflow-y-auto space-y-5">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">1. Choose Your Drink (Included)</h4>
+                        <div id="drink-options" class="grid grid-cols-2 gap-2.5"></div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">2. Spice &amp; Crust Preference</h4>
+                        <div id="spice-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">3. Add-Ons (Optional)</h4>
+                        <div id="addon-options" class="space-y-2"></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-[#E5E7EB]">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neutral-500">Quantity</span>
+                        <div class="inline-flex items-center gap-2 bg-[#F4F4F6] p-1 rounded-xl border border-[#E5E7EB]">
+                            <button
+                                id="modal-qty-minus"
+                                type="button"
+                                aria-label="Decrease modal quantity"
+                                class="w-8 h-8 rounded-lg bg-white border border-[#E5E7EB] font-bold text-sm cursor-pointer"
+                            >−</button>
+                            <span id="modal-qty-value" class="w-7 text-center text-sm font-bold">1</span>
+                            <button
+                                id="modal-qty-plus"
+                                type="button"
+                                aria-label="Increase modal quantity"
+                                class="w-8 h-8 rounded-lg bg-white border border-[#E5E7EB] font-bold text-sm cursor-pointer"
+                            >+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 bg-[#F8F7F5] border-t border-[#E5E7EB] flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-semibold text-neutral-500 uppercase block">Item Total</span>
+                        <span id="modal-total-price" class="font-display text-2xl font-bold text-[#18181B]">Rs. 0</span>
+                    </div>
+                    <button id="add-customized-btn" type="button" class="flex-1 bg-[#E4002B] hover:bg-[#B80022] text-white font-bold py-3 px-5 rounded-xl text-sm uppercase tracking-wide shadow-md transition-all cursor-pointer">
+                        + ADD TO BUCKET
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Slide-Out Cart Drawer (Your Bucket) -->
+        <div
+            id="cart-drawer"
+            class="fixed inset-0 z-50 hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Your Bucket Cart"
+        >
+            <div id="cart-backdrop" class="absolute inset-0 bg-[#18181B]/50 backdrop-blur-xs transition-opacity opacity-0"></div>
+            <aside id="cart-panel" class="kfc-bucket-panel absolute right-0 top-0 h-full w-full max-w-md bg-[#F8F7F5] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 overflow-hidden">
+                <div class="h-1.5 bg-[#E4002B] shrink-0"></div>
+                <header class="bg-[#18181B] text-white px-5 py-4 border-b border-black/15 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-white p-1 border-2 border-[#E4002B] shadow-md flex items-center justify-center overflow-hidden shrink-0">
+                            <img
+                                src="./download.png"
+                                alt="KFC Pakistan Bucket"
+                                class="brand-bucket-logo w-full h-full object-contain"
+                            />
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display text-2xl font-bold uppercase tracking-tight text-white leading-none">
+                                    YOUR BUCKET
+                                </h3>
+                                <span
+                                    id="cart-drawer-count"
+                                    class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-[#E4002B] text-white text-[11px] font-extrabold leading-none shrink-0"
+                                >0</span>
+                            </div>
+                            <span id="drawer-fulfillment-info" class="block text-[11px] text-white/75 font-semibold mt-1 truncate">
+                                Delivery • Karachi
+                            </span>
+                        </div>
+                    </div>
+                    <button
+                        id="close-cart-btn"
+                        type="button"
+                        aria-label="Close cart drawer"
+                        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#E4002B] text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </header>
+
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+                <div id="cart-summary-footer" class="border-t border-[#E5E7EB] bg-white p-5 space-y-3.5 shadow-[0_-10px_25px_-12px_rgba(24,24,27,0.08)] shrink-0">
+                    <div class="bg-[#FFF5F6] border border-[#E4002B]/20 rounded-xl px-3.5 py-2.5 text-[11px] font-semibold text-[#18181B] flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-[#E4002B] text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span>Includes <strong class="text-[#E4002B]">Rs. 50</strong> Mitao Bhook contribution on your order</span>
+                    </div>
+
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center justify-between text-neutral-600">
+                            <span class="font-medium">Subtotal</span>
+                            <span id="cart-subtotal" class="font-bold text-[#18181B]">Rs. 0</span>
+                        </div>
+                        <div class="flex items-center justify-between text-neutral-600">
+                            <span class="font-medium">
+                                Delivery Fee
+                                <span class="text-[11px] text-neutral-400 font-normal">(Free at Rs. 1,500+)</span>
+                            </span>
+                            <span id="cart-delivery-fee" class="font-bold text-[#18181B]">Rs. 99</span>
+                        </div>
+                        <div class="flex items-baseline justify-between pt-2.5 border-t border-dashed border-[#E5E7EB]">
+                            <span class="text-sm font-extrabold uppercase tracking-wide text-[#18181B]">Grand Total</span>
+                            <span id="cart-grand-total" class="font-display text-2xl sm:text-[26px] font-bold text-[#E4002B] leading-none">Rs. 0</span>
+                        </div>
+                    </div>
+
+                    <button
+                        id="place-order-btn"
+                        type="button"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-[#E4002B] hover:bg-[#B80022] disabled:opacity-45 disabled:cursor-not-allowed text-white font-display font-bold py-3.5 px-5 rounded-xl text-base uppercase tracking-wider shadow-lg shadow-[#E4002B]/25 transition-all cursor-pointer"
+                    >
+                        <span>PLACE DEMO ORDER</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </aside>
+        </div>
+        <!-- App Download Quick Modal (Triggered Inside Phone Simulator) -->
+        <div
+            id="app-download-modal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="app-download-title"
+        >
+            <div id="app-download-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-xs transition-opacity opacity-0"></div>
+            <div id="app-download-panel" class="relative w-full max-w-[440px] bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl p-6 sm:p-7 transform scale-95 opacity-0 transition-all duration-200">
+                <button
+                    id="close-download-modal-btn"
+                    type="button"
+                    aria-label="Close app download modal"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#E4002B] hover:bg-[#B80022] text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="text-center">
+                    <span class="inline-block bg-[#FFF1F3] border border-[#E4002B]/20 text-[#E4002B] text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+                        KFC Pakistan Mobile App
+                    </span>
+                    <h3 id="app-download-title" class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-[#18181B] leading-none">
+                        GET THE KFC APP
+                    </h3>
+                    <p class="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                        Choose your device below to install the official KFC Pakistan app for faster ordering, live rider tracking, and app-exclusive buckets.
+                    </p>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a
+                        href="https://play.google.com/store/apps/details?id=io.bramerz.kfc&hl=en&gl=US"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center justify-center gap-2.5 bg-[#E4002B] hover:bg-[#B80022] text-white px-4 py-3 rounded-xl shadow-md shadow-[#E4002B]/20 transition-colors"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FDE68A" class="shrink-0" aria-hidden="true">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        <span class="text-left leading-tight">
+                            <span class="block text-[9px] uppercase tracking-wider text-white/80">Android</span>
+                            <span class="block text-xs font-bold">Google Play</span>
+                        </span>
+                    </a>
+
+                    <a
+                        href="https://apps.apple.com/us/app/kfc-pakistan/id1480491422"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center justify-center gap-2.5 bg-[#18181B] hover:bg-neutral-800 text-white px-4 py-3 rounded-xl shadow-sm transition-colors"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                            <line x1="12" y1="18" x2="12.01" y2="18" />
+                        </svg>
+                        <span class="text-left leading-tight">
+                            <span class="block text-[9px] uppercase tracking-wider text-white/80">iOS Device</span>
+                            <span class="block text-xs font-bold">App Store</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+            <div class="bg-white text-[#18181B] px-4 py-2.5 rounded-xl shadow-xl border border-[#E5E7EB] flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span id="toast-message">Added to Bucket!</span>
+            </div>
+        </div>
+        <!-- Main Shell Router + Modular Page Scripts -->
+        <script src="./script.js"></script>
+        <script src="./js/pages/home.js"></script>
+        <script src="./js/pages/menu.js"></script>
+        <script src="./js/pages/store-locator.js"></script>
+        <script src="./js/pages/track-order.js"></script>
+        <script src="./js/pages/merch-store.js"></script>
+        <script src="./js/pages/about-us.js"></script>
+        <script src="./js/pages/mitao-bhook.js"></script>
+        <script src="./js/pages/scholarship.js"></script>
+        <script src="./js/pages/legal.js"></script>
+        <script src="./js/pages/contact.js"></script>
+    </body>
+</html>

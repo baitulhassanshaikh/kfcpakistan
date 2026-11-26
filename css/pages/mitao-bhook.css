@@ -1,0 +1,35 @@
+/* Page: Mitao Bhook (#view-mitao-bhook) */
+
+.mitao-page-hero {
+  background-color: #FAF2E4;
+  background-image: radial-gradient(circle at 12% 18%, #FBF5EA 0%, #FAF2E4 65%);
+}
+
+.mitao-order-btn {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mitao-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(228, 0, 43, 0.45);
+}
+
+.mitao-portrait-frame {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mitao-page-hero:hover .mitao-portrait-frame {
+  transform: translateY(-3px);
+}
+
+.mitao-impact-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mitao-impact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -12px rgba(228, 0, 43, 0.14);
+}
