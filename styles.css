@@ -226,3 +226,112 @@ main {
 .login-close-btn:hover {
   transform: scale(1.05);
 }
+
+/* =============================================
+   MOBILE NAVBAR — Two-Row Layout (< lg)
+   Row 1: hamburger | logo | cart + login
+   Row 2: delivery/pickup pill + city/ETA pill
+   ============================================= */
+
+/* Row 1 — fixed single-line height, never wraps */
+.navbar-row1 {
+  flex-wrap: nowrap;
+  min-height: 56px;
+}
+
+/* Row 2 — compact, sits flush below Row 1 */
+.navbar-row2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* On lg+ hide Row 2 entirely (delivery/pickup lives inline in desktop layout) */
+@media (min-width: 1024px) {
+  .navbar-row2 {
+    display: none;
+  }
+}
+
+/* Delivery/Pickup pill in Row 2 — keep text on one line */
+.nav-row2-btn {
+  white-space: nowrap;
+}
+
+/* Mobile cart button: prevent subtotal from leaking on xs screens */
+@media (max-width: 639px) {
+  .nav-cart-btn {
+    max-width: 72px;
+  }
+}
+
+/* Login button: label hidden on xs, icon-only saves ~40px */
+@media (max-width: 639px) {
+  .nav-login-btn {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+  }
+}
+
+/* Prevent any child of the header from causing horizontal overflow */
+.kfc-header * {
+  max-width: 100%;
+}
+
+/* City pill in row 2 stretches to fill remaining space */
+@media (max-width: 1023px) {
+  .navbar-row2 .nav-city-pill {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+}
+
+
+
+/* geminicss */
+
+
+/* Mobile Pickup Drop Panel (< lg) */
+.navbar-row2 {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.mobile-pickup-drop {
+  animation: mobile-drop-in 0.18s ease-out;
+}
+
+@keyframes mobile-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-pickup-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #E5E7EB;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.mobile-pickup-chip:hover {
+  border-color: rgba(228, 0, 43, 0.4);
+  color: #E4002B;
+}
+
+.mobile-pickup-chip.is-selected {
+  background-color: #E4002B;
+  color: #FFFFFF;
+  border-color: #E4002B;
+}

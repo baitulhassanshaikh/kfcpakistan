@@ -151,11 +151,75 @@ function showToast(message) {
 function updateLocationUI() {
   const cfg = CITY_CONFIG[state.city] || CITY_CONFIG.Karachi;
   const etaText = state.fulfillment === 'delivery' ? cfg.deliveryEta : cfg.pickupEta;
+  // gemin wala kaam
+const CITY_PICKUP_OUTLETS = {
+  Karachi: ['Shahbaz Commercial', 'Boat Basin', 'Tariq Road'],
+  Lahore: ['Gulberg III', 'MM Alam Road', 'DHA Phase 5'],
+  Islamabad: ['F-7 Markaz', 'Blue Area', 'G-11 Markaz'],
+  Rawalpindi: ['Saddar Mall Road', 'Bahria Town Phase 4'],
+  Hyderabad: ['Auto Bhan Road', 'Latifabad Unit 7', 'Qasimabad'],
+  Faisalabad: ['Kohinoor City', 'D Ground'],
+  Multan: ['Bosan Road', 'Gulgasht Colony']
+};
 
+let mobilePickupOpen = false;
+
+function renderMobilePickupDrop() {
+  const dropEl = document.getElementById('mobile-pickup-drop');
+  const toggleBtn = document.getElementById('mobile-pickup-toggle-btn');
+  const chevron = document.getElementById('mobile-pickup-chevron');
+  const citySpan = document.getElementById('mobile-pickup-city');
+  const storeSpan = document.getElementById('mobile-pickup-store-label');
+  const optionsEl = document.getElementById('mobile-pickup-options');
+
+  const isPickup = state.fulfillment === 'pickup';
+  const shouldShow = isPickup && mobilePickupOpen;
+
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-expanded', String(shouldShow));
+  }
+  if (chevron) {
+    chevron.style.transform = shouldShow ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+  if (!dropEl) return;
+
+  dropEl.classList.toggle('hidden', !shouldShow);
+  if (!shouldShow) return;
+
+  if (citySpan) citySpan.textContent = state.city;
+  if (storeSpan) {
+    storeSpan.textContent = state.pickupStoreName
+      ? ` • ${state.pickupStoreName.replace(/^KFC\s+/, '')}`
+      : ' (Select nearby outlet)';
+  }
+
+  const outlets = CITY_PICKUP_OUTLETS[state.city] || CITY_PICKUP_OUTLETS.Karachi;
+  if (optionsEl) {
+    optionsEl.innerHTML = outlets
+      .map((outlet) => {
+        const fullName = `KFC ${outlet}`;
+        const selected = state.pickupStoreName === fullName;
+        return `
+          <button
+            type="button"
+            data-pickup-outlet="${outlet}"
+            class="mobile-pickup-chip ${selected ? 'is-selected' : ''}"
+          >
+            ${outlet}
+          </button>
+        `;
+      })
+      .join('');
+  }
+}
   const cityLabel = document.getElementById('detected-city-label');
   if (cityLabel) cityLabel.textContent = state.city;
-  document.getElementById('live-eta').textContent = etaText;
-  document.getElementById('live-eta-mobile').textContent = `${etaText} in ${state.city}`;
+  const cityLabelMobile = document.getElementById('detected-city-label-mobile');
+  if (cityLabelMobile) cityLabelMobile.textContent = state.city;
+  const liveEta = document.getElementById('live-eta');
+  if (liveEta) liveEta.textContent = etaText;
+  const liveEtaMobile = document.getElementById('live-eta-mobile');
+  if (liveEtaMobile) liveEtaMobile.textContent = etaText;
 
   const modeLabel = state.fulfillment === 'delivery' ? 'Delivery' : 'Pickup';
   const pickupSuffix = state.fulfillment === 'pickup' && state.pickupStoreName
@@ -246,6 +310,8 @@ function detectUserLocation({ silent = true } = {}) {
   if (!('geolocation' in navigator) || (silent && isLocalFile)) {
     state.city = fallbackCity;
     updateLocationUI();
+    // geminiwala
+    renderMobilePickupDrop();
     renderCart();
     if (!silent) {
       showToast(`Using ${state.city} • Click location pill to select a branch`);
@@ -730,13 +796,37 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('detect-location-btn')?.addEventListener('click', () => {
     detectUserLocation({ silent: false });
   });
-
-  document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
+  document.getElementById('detect-location-btn-mobile')?.addEventListener('click', () => {
+    detectUserLocation({ silent: false });
+  });
+document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.fulfillment = btn.dataset.fulfillment;
+      const nextMode = btn.dataset.fulfillment;
+      const wasPickup = state.fulfillment === 'pickup';
+      state.fulfillment = nextMode;
+
+      if (nextMode === 'pickup') {
+        mobilePickupOpen = btn.id === 'mobile-pickup-toggle-btn'
+          ? (wasPickup ? !mobilePickupOpen : true)
+          : true;
+      } else {
+        mobilePickupOpen = false;
+      }
+
       updateLocationUI();
       renderCart();
     });
+  });
+
+  document.getElementById('mobile-pickup-options')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-pickup-outlet]');
+    if (!chip) return;
+    const outlet = chip.dataset.pickupOutlet;
+    state.pickupStoreName = `KFC ${outlet}`;
+    state.fulfillment = 'pickup';
+    updateLocationUI();
+    renderCart();
+    showToast(`Pickup set: KFC ${outlet} (${state.city})`);
   });
 
   // Nav Drawer
