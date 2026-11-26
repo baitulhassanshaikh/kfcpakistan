@@ -1,0 +1,228 @@
+/* KFC Pakistan — Core Shell & Navigation Styles */
+
+:root {
+  --kfc-red: #E4002B;
+  --kfc-red-hover: #B80022;
+  --kfc-charcoal: #18181B;
+  --kfc-surface-light: #F4F4F6;
+  --kfc-surface-warm: #F8F7F5;
+  --kfc-border: #E5E7EB;
+  --kfc-gold: #F59E0B;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--kfc-surface-warm);
+  color: var(--kfc-charcoal);
+  overflow-x: clip;
+}
+
+body,
+main {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.font-display {
+  font-family: "Oswald", sans-serif;
+}
+
+/* Page View Switch Transition */
+.page-view {
+  animation: page-fade-in 0.24s ease-out;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sidebar Nav Item Hover & Active States */
+.sidebar-nav-item {
+  position: relative;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.sidebar-nav-item:hover {
+  transform: translateX(2px);
+}
+
+.sidebar-nav-item.is-active {
+  background-color: #FFF1F3;
+  color: #E4002B;
+  border-color: rgba(228, 0, 43, 0.28);
+}
+
+.sidebar-nav-item.is-active .sidebar-nav-icon {
+  background-color: #E4002B;
+  color: #FFFFFF;
+}
+
+/* Cart Badge Pulse */
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kfc-header {
+  box-shadow: 0 2px 14px -4px rgba(24, 24, 27, 0.06);
+}
+
+.nav-pill-group {
+  box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.05);
+}
+
+.fulfillment-btn {
+  color: #52525B;
+  background-color: transparent;
+  transition:
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    padding 0.2s ease;
+}
+
+.fulfillment-btn:hover:not(.is-active) {
+  color: #18181B;
+  background-color: rgba(255, 255, 255, 0.78);
+}
+
+.fulfillment-btn.is-active,
+.fulfillment-btn[aria-pressed="true"] {
+  background-color: #E4002B;
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 4px 12px -2px rgba(228, 0, 43, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: scale(1.02);
+}
+
+.nav-fulfillment-btn.is-active,
+.nav-fulfillment-btn[aria-pressed="true"] {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .nav-fulfillment-btn.is-active,
+  .nav-fulfillment-btn[aria-pressed="true"] {
+    padding-left: 1.05rem;
+    padding-right: 1.05rem;
+  }
+}
+
+.nav-city-pill {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-city-pill:hover {
+  border-color: rgba(228, 0, 43, 0.35);
+}
+
+@keyframes locate-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.is-detecting {
+  animation: locate-spin 1s linear infinite;
+}
+
+.nav-cart-btn {
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-cart-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(228, 0, 43, 0.22);
+}
+
+.nav-login-btn {
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(228, 0, 43, 0.35);
+}
+
+/* Footer Social Media Buttons */
+.footer-social-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px -2px rgba(24, 24, 27, 0.16);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 16px -4px rgba(24, 24, 27, 0.24);
+}
+
+.footer-social-fb {
+  background-color: #1877F2;
+}
+
+.footer-social-ig {
+  background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4);
+}
+
+.footer-social-yt {
+  background-color: #FF0000;
+}
+
+/* Your Bucket Drawer Card Polish */
+.cart-item-card {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cart-item-card:hover {
+  border-color: rgba(228, 0, 43, 0.28);
+  box-shadow: 0 8px 20px -12px rgba(24, 24, 27, 0.15);
+}
+
+/* Hide Scrollbars Cleanly on Horizontal Tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Login / Phone OTP Modal Inputs */
+.login-phone-group:focus-within {
+  background-color: #FFFFFF;
+  border-color: #E4002B;
+  box-shadow: 0 0 0 3px rgba(228, 0, 43, 0.12);
+}
+
+.login-close-btn:hover {
+  transform: scale(1.05);
+}
