@@ -148,10 +148,6 @@ function showToast(message) {
   }, 2400);
 }
 
-function updateLocationUI() {
-  const cfg = CITY_CONFIG[state.city] || CITY_CONFIG.Karachi;
-  const etaText = state.fulfillment === 'delivery' ? cfg.deliveryEta : cfg.pickupEta;
-  // gemin wala kaam
 const CITY_PICKUP_OUTLETS = {
   Karachi: ['Shahbaz Commercial', 'Boat Basin', 'Tariq Road'],
   Lahore: ['Gulberg III', 'MM Alam Road', 'DHA Phase 5'],
@@ -212,6 +208,11 @@ function renderMobilePickupDrop() {
       .join('');
   }
 }
+
+function updateLocationUI() {
+  const cfg = CITY_CONFIG[state.city] || CITY_CONFIG.Karachi;
+  const etaText = state.fulfillment === 'delivery' ? cfg.deliveryEta : cfg.pickupEta;
+
   const cityLabel = document.getElementById('detected-city-label');
   if (cityLabel) cityLabel.textContent = state.city;
   const cityLabelMobile = document.getElementById('detected-city-label-mobile');
@@ -225,7 +226,8 @@ function renderMobilePickupDrop() {
   const pickupSuffix = state.fulfillment === 'pickup' && state.pickupStoreName
     ? ` (${state.pickupStoreName.replace(/^KFC\s+/, '')})`
     : '';
-  document.getElementById('drawer-fulfillment-info').textContent = `${modeLabel} • ${state.city}${pickupSuffix}`;
+  const drawerInfo = document.getElementById('drawer-fulfillment-info');
+  if (drawerInfo) drawerInfo.textContent = `${modeLabel} • ${state.city}${pickupSuffix}`;
 
   const sidebarBadge = document.getElementById('sidebar-location-badge');
   if (sidebarBadge) {
@@ -237,6 +239,11 @@ function renderMobilePickupDrop() {
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
   });
+
+  renderMobilePickupDrop();
+  if (typeof pageModules.home?.syncPhoneSimulator === 'function') {
+    pageModules.home.syncPhoneSimulator();
+  }
 
   if (window.lucide) window.lucide.createIcons();
 }
@@ -299,8 +306,8 @@ async function resolveCityFromCoords(lat, lng) {
 }
 
 function setDetectSpinner(active) {
-  const icon = document.getElementById('detect-location-icon');
-  if (icon) icon.classList.toggle('is-detecting', active);
+  document.getElementById('detect-location-icon')?.classList.toggle('is-detecting', active);
+  document.getElementById('detect-location-icon-mobile')?.classList.toggle('is-detecting', active);
 }
 
 function detectUserLocation({ silent = true } = {}) {
@@ -310,8 +317,6 @@ function detectUserLocation({ silent = true } = {}) {
   if (!('geolocation' in navigator) || (silent && isLocalFile)) {
     state.city = fallbackCity;
     updateLocationUI();
-    // geminiwala
-    renderMobilePickupDrop();
     renderCart();
     if (!silent) {
       showToast(`Using ${state.city} • Click location pill to select a branch`);
@@ -389,6 +394,7 @@ function addToCart(item, customization = null, qty = 1) {
 
 function animateCartBadge() {
   const badge = document.getElementById('cart-count-badge');
+  if (!badge) return;
   badge.classList.remove('animate-badge-pop');
   void badge.offsetWidth;
   badge.classList.add('animate-badge-pop');
@@ -401,21 +407,30 @@ function renderCart() {
     state.fulfillment === 'pickup' || subtotal === 0 || subtotal >= 1500 ? 0 : 99;
   const grandTotal = subtotal + deliveryFee;
 
-  document.getElementById('cart-count-badge').textContent = totalCount;
+  const badgeEl = document.getElementById('cart-count-badge');
+  if (badgeEl) badgeEl.textContent = totalCount;
   const drawerCountEl = document.getElementById('cart-drawer-count');
   if (drawerCountEl) drawerCountEl.textContent = totalCount;
-  document.getElementById('navbar-subtotal').textContent = formatRs(subtotal);
-  document.getElementById('cart-subtotal').textContent = formatRs(subtotal);
+  const navSubEl = document.getElementById('navbar-subtotal');
+  if (navSubEl) navSubEl.textContent = formatRs(subtotal);
+  const cartSubEl = document.getElementById('cart-subtotal');
+  if (cartSubEl) cartSubEl.textContent = formatRs(subtotal);
   const feeEl = document.getElementById('cart-delivery-fee');
   if (feeEl) {
     feeEl.textContent = deliveryFee === 0 ? 'FREE' : formatRs(deliveryFee);
     feeEl.classList.toggle('text-emerald-600', deliveryFee === 0 && subtotal > 0);
     feeEl.classList.toggle('text-[#18181B]', !(deliveryFee === 0 && subtotal > 0));
   }
-  document.getElementById('cart-grand-total').textContent = formatRs(grandTotal);
+  const grandEl = document.getElementById('cart-grand-total');
+  if (grandEl) grandEl.textContent = formatRs(grandTotal);
+
+  if (typeof pageModules.home?.syncPhoneSimulator === 'function') {
+    pageModules.home.syncPhoneSimulator();
+  }
 
   const container = document.getElementById('cart-items-container');
   const placeOrderBtn = document.getElementById('place-order-btn');
+  if (!container || !placeOrderBtn) return;
 
   if (state.orderPlaced) {
     placeOrderBtn.disabled = true;
@@ -568,17 +583,25 @@ function toggleModal(modalId, backdropId, panelId, open) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     requestAnimationFrame(() => {
-      backdrop.classList.remove('opacity-0');
-      panel.classList.remove('scale-95', 'opacity-0');
+      backdrop?.classList.remove('opacity-0');
+      panel?.classList.remove('scale-95', 'opacity-0');
     });
   } else {
-    backdrop.classList.add('opacity-0');
-    panel.classList.add('scale-95', 'opacity-0');
+    backdrop?.classList.add('opacity-0');
+    panel?.classList.add('scale-95', 'opacity-0');
     setTimeout(() => {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }, 200);
   }
+}
+
+function openDownloadModal() {
+  toggleModal('app-download-modal', 'app-download-backdrop', 'app-download-panel', true);
+}
+
+function closeDownloadModal() {
+  toggleModal('app-download-modal', 'app-download-backdrop', 'app-download-panel', false);
 }
 
 function openCustomizeModal(itemId) {
@@ -716,6 +739,8 @@ function navigateTo(viewName, { scrollTargetId = null } = {}) {
 
   updateSidebarActiveState();
   closeNavDrawer();
+  mobilePickupOpen = false;
+  renderMobilePickupDrop();
 
   const pageModule = pageModules[viewName];
   if (pageModule && typeof pageModule.onEnter === 'function') {
@@ -750,6 +775,8 @@ window.KFCApp = {
   openCartDrawer,
   closeCartDrawer,
   openCustomizeModal,
+  openDownloadModal,
+  closeDownloadModal,
   navigateTo
 };
 
@@ -799,7 +826,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('detect-location-btn-mobile')?.addEventListener('click', () => {
     detectUserLocation({ silent: false });
   });
-document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
+
+  document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextMode = btn.dataset.fulfillment;
       const wasPickup = state.fulfillment === 'pickup';
@@ -1113,6 +1141,9 @@ document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
     renderCart();
   });
 
+  document.getElementById('close-download-modal-btn')?.addEventListener('click', closeDownloadModal);
+  document.getElementById('app-download-backdrop')?.addEventListener('click', closeDownloadModal);
+
   // Escape Key Closes Open Overlays
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -1120,6 +1151,7 @@ document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
     closeCartDrawer();
     closeLogin();
     closeCustomize();
+    closeDownloadModal();
   });
 
   if (window.lucide) window.lucide.createIcons();

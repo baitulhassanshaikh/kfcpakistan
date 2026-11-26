@@ -25,20 +25,20 @@
     <body class="bg-[#F8F7F5] text-[#18181B] antialiased selection:bg-[#E4002B] selection:text-white">
         <!-- Sticky Navbar (Clean, Uniform Height & Balanced Controls) -->
         <header class="kfc-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-                <!-- Row 1: Hamburger | Logo | RIGHT: Cart + Login -->
-                <div class="navbar-row1 h-[56px] sm:h-[64px] lg:h-[72px] flex items-center justify-between gap-2">
+            <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+                <!-- Row 1: Hamburger + Brand on Left | Center (lg+) Mode/City | Cart + LOGIN on Right -->
+                <div class="navbar-row1 h-[56px] sm:h-[64px] lg:h-[72px] flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3 lg:gap-4">
                     <!-- Left: Hamburger + KFC Brand -->
-                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <div class="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
                         <button
                             id="open-nav-btn"
                             type="button"
                             aria-label="Open navigation menu"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F5F5F7] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#18181B] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                            class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#F5F5F7] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#18181B] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                         >
                             <svg
-                                width="17"
-                                height="17"
+                                width="16"
+                                height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -52,82 +52,155 @@
                                 <line x1="3" y1="18" x2="21" y2="18"/>
                             </svg>
                         </button>
-                        <a id="header-home-link" href="#top" class="flex items-center gap-1.5 sm:gap-2.5 group">
+                        <a id="header-home-link" href="#top" class="flex items-center gap-1.5 sm:gap-2.5 group min-w-0">
                             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-1 flex items-center justify-center overflow-hidden shrink-0 transition-transform group-hover:scale-105">
                                 <img src="./download.png" alt="KFC Pakistan Bucket Logo" class="brand-bucket-logo w-full h-full object-contain">
                             </div>
-                            <div class="leading-none">
-                                <span class="font-display text-base sm:text-xl lg:text-[22px] font-bold tracking-tight text-[#E4002B] block whitespace-nowrap">
-                                    KFC<span class="text-[#18181B]">PAKISTAN</span>
+                            <div class="leading-none min-w-0">
+                                <span class="nav-brand-title font-display text-[15px] sm:text-xl lg:text-[22px] font-bold tracking-tight text-[#E4002B] block whitespace-nowrap">
+                                    KFC <span class="text-[#18181B]">PAKISTAN</span>
                                 </span>
-                                <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500 mt-0.5">
+                                <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500 mt-0.5 whitespace-nowrap">
                                     It's Finger Lickin' Good
                                 </span>
                             </div>
                         </a>
                     </div>
-                    <!-- Right: Cart + Login (always in row 1 on mobile) -->
-                    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">                        <button
+
+                    <!-- Center (Desktop lg+): DELIVERY / PICKUP Switcher + Compact City/ETA Pill -->
+                    <div class="hidden lg:flex items-center gap-2.5 min-w-0">
+                        <div class="nav-pill-group h-10 inline-flex items-center gap-1 bg-[#F4F4F6] p-1 rounded-xl border border-[#E5E7EB] shrink-0" role="group" aria-label="Fulfillment Method">
+                            <button
+                                type="button"
+                                data-fulfillment="delivery"
+                                aria-pressed="true"
+                                class="fulfillment-btn nav-fulfillment-btn is-active h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-extrabold uppercase tracking-wide cursor-pointer"
+                            >
+                                <i data-lucide="bike" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>DELIVERY</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-fulfillment="pickup"
+                                aria-pressed="false"
+                                class="fulfillment-btn nav-fulfillment-btn h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-bold uppercase tracking-wide cursor-pointer"
+                            >
+                                <i data-lucide="store" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>PICKUP</span>
+                            </button>
+                        </div>
+                        <div class="nav-city-pill h-10 flex items-center gap-1.5 bg-[#F5F5F7] border border-[#E5E7EB] rounded-xl pl-3 pr-1.5 min-w-0">
+                            <button
+                                type="button"
+                                data-view-target="store-locator"
+                                title="Open Store Locator — Change Store or City"
+                                aria-label="Current location, click to change store"
+                                class="inline-flex items-center gap-2 text-left hover:text-[#E4002B] transition-colors cursor-pointer py-1 pr-0.5 min-w-0"
+                            >
+                                <svg
+                                    width="15"
+                                    height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#E4002B"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="shrink-0"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span id="detected-city-label" class="text-sm font-bold text-[#18181B] truncate">
+                                    Karachi
+                                </span>
+                                <span class="text-neutral-400">•</span>
+                                <span id="live-eta" class="text-xs font-semibold text-emerald-700 whitespace-nowrap">
+                                    25–35 mins
+                                </span>
+                            </button>
+                            <button
+                                id="detect-location-btn"
+                                type="button"
+                                title="Auto-detect my location"
+                                aria-label="Auto-detect my location"
+                                class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white hover:bg-[#FFF1F3] border border-[#E5E7EB] hover:border-[#E4002B]/40 text-[#E4002B] transition-colors cursor-pointer shrink-0"
+                            >
+                                <svg
+                                    id="detect-location-icon"
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                                    <circle cx="12" cy="12" r="7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Cart (with Rs. 0) + LOGIN (always on Row 1) -->
+                    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                        <button
                             id="open-cart-btn"
                             type="button"
                             aria-label="Open your KFC Bucket cart"
-                            class="nav-cart-btn h-9 sm:h-10 inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-[#FFF5F6] text-[#18181B] border border-[#E5E7EB] hover:border-[#E4002B]/40 px-2 sm:px-3 rounded-xl font-semibold transition-all shadow-2xs cursor-pointer"
+                            class="nav-cart-btn h-8 sm:h-10 inline-flex items-center gap-1 sm:gap-2 bg-white hover:bg-[#FFF5F6] text-[#18181B] border border-[#E5E7EB] hover:border-[#E4002B]/40 px-2 sm:px-3 rounded-xl font-semibold transition-all shadow-2xs cursor-pointer shrink-0"
                         >
                             <svg
-                                width="15"
-                                height="15"
+                                width="14"
+                                height="14"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="#E4002B"
                                 stroke-width="2.2"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="shrink-0"
+                                class="shrink-0 sm:w-4 sm:h-4"
                                 aria-hidden="true"
                             >
                                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                                <line
-                                    x1="3"
-                                    y1="6"
-                                    x2="21"
-                                    y2="6"
-                                />
+                                <line x1="3" y1="6" x2="21" y2="6"/>
                                 <path d="M16 10a4 4 0 0 1-8 0"/>
                             </svg>
-                            <!-- Badge -->
-                            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] sm:min-w-[20px] sm:h-5 px-1 sm:px-1.5 rounded-full bg-[#E4002B] text-white text-[10px] sm:text-[11px] font-bold leading-none">
+                            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[17px] h-[17px] sm:min-w-[20px] sm:h-5 px-1 sm:px-1.5 rounded-full bg-[#E4002B] text-white text-[10px] sm:text-[11px] font-bold leading-none shrink-0">
                                 0
                             </span>
-                            <!-- Subtotal: hidden on mobile, visible sm+ -->
-                            <span class="hidden sm:inline-flex items-center gap-1.5">
-                                <span class="w-px h-4 bg-[#E5E7EB]" aria-hidden="true"></span>
-                                <span id="navbar-subtotal" class="font-display tracking-wide text-sm font-bold text-[#18181B] whitespace-nowrap">Rs. 0</span>
+                            <span class="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
+                                <span class="w-px h-3.5 sm:h-4 bg-[#E5E7EB]" aria-hidden="true"></span>
+                                <span id="navbar-subtotal" class="font-display tracking-wide text-[11px] sm:text-sm font-bold text-[#18181B] whitespace-nowrap truncate max-w-[68px] sm:max-w-none">Rs. 0</span>
                             </span>
                         </button>
-                        <!-- LOGIN: icon-only on mobile, icon+label sm+ -->
-                        <button id="open-login-btn" type="button" class="nav-login-btn h-9 sm:h-10 inline-flex items-center gap-1 sm:gap-1.5 bg-[#E4002B] hover:bg-[#B80022] text-white px-2.5 sm:px-4 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-xs transition-colors cursor-pointer">
+                        <button id="open-login-btn" type="button" class="nav-login-btn h-8 sm:h-10 inline-flex items-center gap-1 sm:gap-1.5 bg-[#E4002B] hover:bg-[#B80022] text-white px-2 sm:px-4 rounded-xl font-bold text-[10px] sm:text-xs uppercase tracking-wider shadow-xs transition-colors cursor-pointer shrink-0 whitespace-nowrap">
                             <svg
-                                width="14"
-                                height="14"
+                                width="12"
+                                height="12"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
                                 stroke-width="2.3"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="shrink-0"
+                                class="shrink-0 sm:w-3.5 sm:h-3.5"
                                 aria-hidden="true"
                             >
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                                 <circle cx="12" cy="7" r="4"/>
                             </svg>
-                            <span id="login-btn-label" class="hidden sm:inline">LOGIN</span>
+                            <span id="login-btn-label" class="whitespace-nowrap">LOGIN</span>
                         </button>
                     </div>
                 </div>
-                <!-- Row 2 (mobile + tablet, hidden lg+): DELIVERY/PICKUP + City/ETA -->
                 <!-- Row 2 (mobile + tablet, hidden lg+): DELIVERY/PICKUP + City/ETA + Pickup Drop -->
-                <div class="navbar-row2 lg:hidden pb-2 border-t border-[#E5E7EB] pt-2 flex flex-col gap-2">
+                <div class="navbar-row2 lg:hidden pb-2 border-t border-[#E5E7EB] pt-2">
                     <div class="w-full flex items-center gap-2">
                         <!-- Delivery/Pickup pill (compact, row 2) -->
                         <div class="nav-pill-group h-9 inline-flex items-center gap-0.5 bg-[#F4F4F6] p-1 rounded-xl border border-[#E5E7EB] shrink-0" role="group" aria-label="Fulfillment Method">
@@ -163,15 +236,15 @@
                                 data-view-target="store-locator"
                                 title="Change store or city"
                                 aria-label="Current location, click to change store"
-                                class="inline-flex items-center gap-1.5 text-left hover:text-[#E4002B] transition-colors cursor-pointer py-1 min-w-0 flex-1"
+                                class="inline-flex items-center gap-1 text-left hover:text-[#E4002B] transition-colors cursor-pointer py-1 min-w-0 flex-1"
                             >
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E4002B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                                     <circle cx="12" cy="10" r="3"/>
                                 </svg>
                                 <span id="detected-city-label-mobile" class="text-xs font-bold text-[#18181B] truncate">Karachi</span>
-                                <span class="text-neutral-400 text-xs mx-0.5">•</span>
-                                <span id="live-eta-mobile" class="text-[11px] font-semibold text-emerald-700 whitespace-nowrap">25–35 mins</span>
+                                <span class="text-neutral-400 text-xs shrink-0">•</span>
+                                <span id="live-eta-mobile" class="text-[11px] font-semibold text-emerald-700 whitespace-nowrap truncate">25–35 mins</span>
                             </button>
                             <button
                                 id="detect-location-btn-mobile"

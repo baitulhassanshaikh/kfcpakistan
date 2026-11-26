@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-kfc-red: #E4002B;
+  --color-kfc-red-dark: #B80022;
+  --color-kfc-charcoal: #18181B;
+  --color-kfc-warm: #F8F7F5;
+  --color-kfc-border: #E5E7EB;
+  --color-kfc-gold: #F59E0B;
+}

@@ -229,8 +229,8 @@ main {
 
 /* =============================================
    MOBILE NAVBAR — Two-Row Layout (< lg)
-   Row 1: hamburger | logo | cart + login
-   Row 2: delivery/pickup pill + city/ETA pill
+   Row 1: hamburger | logo | cart (Rs. 0) + login
+   Row 2: delivery/pickup pill + city/ETA pill + pickup drop
    ============================================= */
 
 /* Row 1 — fixed single-line height, never wraps */
@@ -239,11 +239,12 @@ main {
   min-height: 56px;
 }
 
-/* Row 2 — compact, sits flush below Row 1 */
+/* Row 2 — compact stacked strip + pickup drop below Row 1 */
 .navbar-row2 {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
 }
 
 /* On lg+ hide Row 2 entirely (delivery/pickup lives inline in desktop layout) */
@@ -258,18 +259,22 @@ main {
   white-space: nowrap;
 }
 
-/* Mobile cart button: prevent subtotal from leaking on xs screens */
-@media (max-width: 639px) {
-  .nav-cart-btn {
-    max-width: 72px;
+/* Tighten mobile top bar for narrow viewports (<= 380px) so Rs. 0 and LOGIN never wrap */
+@media (max-width: 380px) {
+  .navbar-row1 .nav-brand-title {
+    font-size: 13.5px;
   }
-}
 
-/* Login button: label hidden on xs, icon-only saves ~40px */
-@media (max-width: 639px) {
-  .nav-login-btn {
-    padding-left: 0.625rem;
-    padding-right: 0.625rem;
+  .navbar-row1 .nav-cart-btn,
+  .navbar-row1 .nav-login-btn {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+
+  .navbar-row2 .nav-row2-btn {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+    font-size: 10px;
   }
 }
 
@@ -286,18 +291,7 @@ main {
   }
 }
 
-
-
-/* geminicss */
-
-
 /* Mobile Pickup Drop Panel (< lg) */
-.navbar-row2 {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.45rem;
-}
-
 .mobile-pickup-drop {
   animation: mobile-drop-in 0.18s ease-out;
 }
